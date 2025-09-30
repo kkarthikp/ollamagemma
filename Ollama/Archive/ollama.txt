@@ -1,0 +1,1198 @@
+Last login: Mon Jul  7 09:12:22 on console
+karthikpillaim1@Karthiks-MacBook-Air ~ % ssh -i "Virginiakey.pem" ubuntu@ec2-52-87-163-56.compute-1.amazonaws.com
+The authenticity of host 'ec2-52-87-163-56.compute-1.amazonaws.com (52.87.163.56)' can't be established.
+ED25519 key fingerprint is SHA256:FymcsGb9+KL33J2KDAotmtRTwy1jnhmfyL5uikBYkF8.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added 'ec2-52-87-163-56.compute-1.amazonaws.com' (ED25519) to the list of known hosts.
+
+
+ubuntu@ip-172-31-80-205:~$ sudo su
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# curl -fsSL https://ollama.com/install.sh | sh
+>>> Installing ollama to /usr/local
+>>> Downloading Linux amd64 bundle
+######################################################################## 100.0%
+>>> Creating ollama user...
+>>> Adding ollama user to render group...
+>>> Adding ollama user to video group...
+>>> Adding current user to ollama group...
+>>> Creating ollama systemd service...
+>>> Enabling and starting ollama service...
+Created symlink /etc/systemd/system/default.target.wants/ollama.service → /etc/systemd/system/ollama.service.
+>>> The Ollama API is now available at 127.0.0.1:11434.
+>>> Install complete. Run "ollama" from the command line.
+WARNING: No NVIDIA/AMD GPU detected. Ollama will run in CPU-only mode.
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+ollama serve &
+[2] 1551
+[1]   Exit 1                  ollama serve
+root@ip-172-31-80-205:/home/ubuntu# Error: listen tcp 127.0.0.1:11434: bind: address already in use
+
+[2]+  Exit 1                  ollama serve
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# curl http://127.0.0.1:11434
+Ollama is runningroot@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# ollama pull llama3
+pulling manifest 
+pulling 6a0746a1ec1a: 100% ▕████████████████████████████████████████████████████████████████████▏ 4.7 GB                         
+pulling 4fa551d4f938: 100% ▕████████████████████████████████████████████████████████████████████▏  12 KB                         
+pulling 8ab4849b038c: 100% ▕████████████████████████████████████████████████████████████████████▏  254 B                         
+pulling 577073ffcc6c: 100% ▕████████████████████████████████████████████████████████████████████▏  110 B                         
+pulling 3f8eb4da87fa: 100% ▕████████████████████████████████████████████████████████████████████▏  485 B                         
+verifying sha256 digest 
+writing manifest 
+success 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# ls
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+
+root@ip-172-31-80-205:/home/ubuntu# ollama run llama3
+>>> Who is the prime minister of India?
+... 
+As of my knowledge cutoff, the Prime Minister of India is Narendra Damodardas Modi. He has been serving as the Prime 
+Minister since May 26, 2014, and was re-elected for a second term in 2019. However, please note that political leaders can 
+change frequently, so it's always a good idea to check for updates!
+
+>>> who created ollama
+A fun question!
+
+>>> 
+Use Ctrl + d or /bye to exit.
+>>> 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# sudo apt update
+sudo apt install postgresql postgresql-contrib                                                                                                     
+
+
+
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# sudo systemctl enable postgresql
+sudo systemctl start postgresql
+
+]
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# sudo -u postgres psql
+could not change directory to "/home/ubuntu": Permission denied
+psql (14.18 (Ubuntu 14.18-0ubuntu0.22.04.1))
+Type "help" for help.
+
+postgres=# CREATE USER myuser WITH PASSWORD 'mypassword';
+CREATE DATABASE mydb;
+GRANT ALL PRIVILEGES ON DATABASE mydb TO myuser;
+\q
+CREATE ROLE
+CREATE DATABASE
+GRANT
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# psql -U myuser -d mydb -h localhost
+Password for user myuser: 
+psql (14.18 (Ubuntu 14.18-0ubuntu0.22.04.1))
+SSL connection (protocol: TLSv1.3, cipher: TLS_AES_256_GCM_SHA384, bits: 256, compression: off)
+Type "help" for help.
+
+mydb=> CREATE TABLE faqs (
+  id SERIAL PRIMARY KEY,
+  question TEXT,
+  answer TEXT
+);
+
+INSERT INTO faqs (question, answer) VALUES 
+('What is PostgreSQL?', 'PostgreSQL is an open-source relational database.'),
+('Who is the founder of PostgreSQL?', 'Karthik P.');
+\q
+CREATE TABLE
+INSERT 0 2
+
+
+root@ip-172-31-80-205:/home/ubuntu# apt install python3-pip
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done                                                                                                    
+
+
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# vi ask_db_ollama.py
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# python3 ask_db_ollama.py
+Traceback (most recent call last):
+  File "/home/ubuntu/ask_db_ollama.py", line 1, in <module>
+    import psycopg2
+ModuleNotFoundError: No module named 'psycopg2'
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# sudo apt update
+sudo apt install python3-pip python3-dev libpq-dev -y
+pip3 install psycopg2-binary
+
+
+root@ip-172-31-80-205:/home/ubuntu# vi ask_db_ollama.py
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# python3 ask_db_ollama.py
+According to my database, the founder of PostgreSQL is Karthik P.
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# psql -U myuser -d mydb -h localhost
+Password for user myuser: 
+psql (14.18 (Ubuntu 14.18-0ubuntu0.22.04.1))
+SSL connection (protocol: TLSv1.3, cipher: TLS_AES_256_GCM_SHA384, bits: 256, compression: off)
+Type "help" for help.
+
+mydb=> \dt
+       List of relations
+ Schema | Name | Type  | Owner  
+--------+------+-------+--------
+ public | faqs | table | myuser
+(1 row)
+
+mydb=> SELECT * FROM faqs;
+ id |             question              |                      answer                       
+----+-----------------------------------+---------------------------------------------------
+  1 | What is PostgreSQL?               | PostgreSQL is an open-source relational database.
+  2 | Who is the founder of PostgreSQL? | Karthik P.
+(2 rows)
+
+mydb=> exit
+root@ip-172-31-80-205:/home/ubuntu# vi ask_db_ollama.py
+
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# psql -U myuser -d mydb -h localhost
+Password for user myuser: 
+psql (14.18 (Ubuntu 14.18-0ubuntu0.22.04.1))
+SSL connection (protocol: TLSv1.3, cipher: TLS_AES_256_GCM_SHA384, bits: 256, compression: off)
+Type "help" for help.
+
+mydb=> 
+mydb-> 
+mydb=> CREATE TABLE sales (
+    id INT,
+    customer_name TEXT,
+    product_name TEXT,
+    quantity INT,
+    unit_price NUMERIC(10, 2),
+    total_amount NUMERIC(10, 2),
+    sale_date DATE
+);
+CREATE TABLE
+mydb=> 
+mydb=> 
+root@ip-172-31-80-205:/home/ubuntu# vi ask_db_ollama.py
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# psql -U myuser -d mydb -h localhost
+Password for user myuser: 
+psql (14.18 (Ubuntu 14.18-0ubuntu0.22.04.1))
+SSL connection (protocol: TLSv1.3, cipher: TLS_AES_256_GCM_SHA384, bits: 256, compression: off)
+Type "help" for help.
+mydb=> 
+mydb=> 
+mydb=> INSERT INTO sales (id, customer_name, product_name, quantity, unit_price, total_amount, sale_date) VALUES
+(1, 'Alice', 'Laptop', 1, 70000.00, 70000.00, '2025-07-01'),
+(2, 'Bob', 'Mouse', 2, 500.00, 1000.00, '2025-07-01'),
+(3, 'Charlie', 'Monitor', 1, 12000.00, 12000.00, '2025-07-01'),
+(4, 'David', 'Keyboard', 1, 1000.00, 1000.00, '2025-07-01'),
+(5, 'Eve', 'Tablet', 1, 25000.00, 25000.00, '2025-07-02'),
+(6, 'Frank', 'Laptop', 2, 70000.00, 140000.00, '2025-07-02'),
+(7, 'Grace', 'Mouse', 4, 500.00, 2000.00, '2025-07-02'),
+(8, 'Hank', 'Monitor', 2, 12000.00, 24000.00, '2025-07-02'),
+(9, 'Ivy', 'Tablet', 1, 25000.00, 25000.00, '2025-07-03'),
+(10, 'Jack', 'Keyboard', 3, 1000.00, 3000.00, '2025-07-03'),
+(11, 'Ken', 'Laptop', 1, 70000.00, 70000.00, '2025-07-03'),
+(12, 'Liam', 'Mouse', 5, 500.00, 2500.00, '2025-07-03'),
+(13, 'Mona', 'Monitor', 1, 12000.00, 12000.00, '2025-07-03'),
+(14, 'Nina', 'Tablet', 2, 25000.00, 50000.00, '2025-07-04'),
+(15, 'Oscar', 'Keyboard', 2, 1000.00, 2000.00, '2025-07-04'),
+(16, 'Paul', 'Laptop', 1, 70000.00, 70000.00, '2025-07-04'),
+(17, 'Quinn', 'Mouse', 1, 500.00, 500.00, '2025-07-04'),
+(18, 'Rita', 'Monitor', 2, 12000.00, 24000.00, '2025-07-04'),
+(19, 'Steve', 'Tablet', 1, 25000.00, 25000.00, '2025-07-05'),
+(20, 'Tina', 'Keyboard', 2, 1000.00, 2000.00, '2025-07-05'),
+(21, 'Uma', 'Laptop', 1, 70000.00, 70000.00, '2025-07-05'),
+(22, 'Vik', 'Mouse', 3, 500.00, 1500.00, '2025-07-05'),
+(23, 'Will', 'Monitor', 1, 12000.00, 12000.00, '2025-07-05'),
+(24, 'Xena', 'Tablet', 1, 25000.00, 25000.00, '2025-07-06'),
+(25, 'Yuri', 'Keyboard', 1, 1000.00, 1000.00, '2025-07-06'),
+(26, 'Zara', 'Laptop', 1, 70000.00, 70000.00, '2025-07-06'),
+(27, 'Alice', 'Mouse', 6, 500.00, 3000.00, '2025-07-06'),
+(28, 'Bob', 'Monitor', 2, 12000.00, 24000.00, '2025-07-06'),
+(29, 'Charlie', 'Tablet', 3, 25000.00, 75000.00, '2025-07-07'),
+(30, 'David', 'Keyboard', 4, 1000.00, 4000.00, '2025-07-07'),
+(31, 'Eve', 'Laptop', 2, 70000.00, 140000.00, '2025-07-07'),
+(32, 'Frank', 'Mouse', 2, 500.00, 1000.00, '2025-07-07'),
+(33, 'Grace', 'Monitor', 1, 12000.00, 12000.00, '2025-07-07'),
+(34, 'Hank', 'Tablet', 1, 25000.00, 25000.00, '2025-07-07'),
+(35, 'Ivy', 'Keyboard', 2, 1000.00, 2000.00, '2025-07-07'),
+(36, 'Jack', 'Laptop', 1, 70000.00, 70000.00, '2025-07-08'),
+(37, 'Ken', 'Mouse', 2, 500.00, 1000.00, '2025-07-08'),
+(38, 'Liam', 'Monitor', 3, 12000.00, 36000.00, '2025-07-08'),
+(39, 'Mona', 'Tablet', 2, 25000.00, 50000.00, '2025-07-08'),
+(40, 'Nina', 'Keyboard', 1, 1000.00, 1000.00, '2025-07-08'),
+(41, 'Oscar', 'Laptop', 1, 70000.00, 70000.00, '2025-07-09'),
+(42, 'Paul', 'Mouse', 1, 500.00, 500.00, '2025-07-09'),
+(43, 'Quinn', 'Monitor', 2, 12000.00, 24000.00, '2025-07-09'),
+(44, 'Rita', 'Tablet', 1, 25000.00, 25000.00, '2025-07-09'),
+(45, 'Steve', 'Keyboard', 1, 1000.00, 1000.00, '2025-07-09'),
+(46, 'Tina', 'Laptop', 2, 70000.00, 140000.00, '2025-07-09'),
+(47, 'Uma', 'Mouse', 3, 500.00, 1500.00, '2025-07-10'),
+(48, 'Vik', 'Monitor', 1, 12000.00, 12000.00, '2025-07-10'),
+(49, 'Will', 'Tablet', 2, 25000.00, 50000.00, '2025-07-10'),
+(50, 'Xena', 'Keyboard', 1, 1000.00, 1000.00, '2025-07-10'),
+(51, 'Yuri', 'Laptop', 1, 70000.00, 70000.00, '2025-07-10'),
+(52, 'Zara', 'Mouse', 2, 500.00, 1000.00, '2025-07-11'),
+(53, 'Alice', 'Monitor', 1, 12000.00, 12000.00, '2025-07-11'),
+(54, 'Bob', 'Tablet', 1, 25000.00, 25000.00, '2025-07-11'),
+(55, 'Charlie', 'Keyboard', 2, 1000.00, 2000.00, '2025-07-11'),
+(56, 'David', 'Laptop', 1, 70000.00, 70000.00, '2025-07-11'),
+(57, 'Eve', 'Mouse', 4, 500.00, 2000.00, '2025-07-11'),
+(58, 'Frank', 'Monitor', 2, 12000.00, 24000.00, '2025-07-11'),
+(59, 'Grace', 'Tablet', 1, 25000.00, 25000.00, '2025-07-12'),
+(60, 'Hank', 'Keyboard', 1, 1000.00, 1000.00, '2025-07-12'),
+(61, 'Ivy', 'Laptop', 1, 70000.00, 70000.00, '2025-07-12'),
+(62, 'Jack', 'Mouse', 1, 500.00, 500.00, '2025-07-12'),
+(63, 'Ken', 'Monitor', 3, 12000.00, 36000.00, '2025-07-12'),
+(64, 'Liam', 'Tablet', 2, 25000.00, 50000.00, '2025-07-12'),
+(65, 'Mona', 'Keyboard', 3, 1000.00, 3000.00, '2025-07-12'),
+(66, 'Nina', 'Laptop', 1, 70000.00, 70000.00, '2025-07-12'),
+(67, 'Oscar', 'Mouse', 2, 500.00, 1000.00, '2025-07-13'),
+(68, 'Paul', 'Monitor', 1, 12000.00, 12000.00, '2025-07-13'),
+(69, 'Quinn', 'Tablet', 1, 25000.00, 25000.00, '2025-07-13'),
+(70, 'Rita', 'Keyboard', 2, 1000.00, 2000.00, '2025-07-13'),
+(71, 'Steve', 'Laptop', 1, 70000.00, 70000.00, '2025-07-13'),
+(72, 'Tina', 'Mouse', 5, 500.00, 2500.00, '2025-07-13'),
+(73, 'Uma', 'Monitor', 2, 12000.00, 24000.00, '2025-07-13'),
+(74, 'Vik', 'Tablet', 2, 25000.00, 50000.00, '2025-07-13'),
+(75, 'Will', 'Keyboard', 1, 1000.00, 1000.00, '2025-07-13'),
+(76, 'Xena', 'Laptop', 1, 70000.00, 70000.00, '2025-07-13'),
+(77, 'Yuri', 'Mouse', 3, 500.00, 1500.00, '2025-07-14'),
+(78, 'Zara', 'Monitor', 1, 12000.00, 12000.00, '2025-07-14'),
+(79, 'Alice', 'Tablet', 1, 25000.00, 25000.00, '2025-07-14'),
+(80, 'Bob', 'Keyboard', 1, 1000.00, 1000.00, '2025-07-14'),
+(81, 'Charlie', 'Laptop', 1, 70000.00, 70000.00, '2025-07-14'),
+(82, 'David', 'Mouse', 2, 500.00, 1000.00, '2025-07-14'),
+(83, 'Eve', 'Monitor', 1, 12000.00, 12000.00, '2025-07-14'),
+(84, 'Frank', 'Tablet', 2, 25000.00, 50000.00, '2025-07-14'),
+(85, 'Grace', 'Keyboard', 3, 1000.00, 3000.00, '2025-07-14'),
+(86, 'Hank', 'Laptop', 1, 70000.00, 70000.00, '2025-07-15'),
+(87, 'Ivy', 'Mouse', 1, 500.00, 500.00, '2025-07-15'),
+(88, 'Jack', 'Monitor', 2, 12000.00, 24000.00, '2025-07-15'),
+(89, 'Ken', 'Tablet', 2, 25000.00, 50000.00, '2025-07-15'),
+(90, 'Liam', 'Keyboard', 1, 1000.00, 1000.00, '2025-07-15'),
+(91, 'Mona', 'Laptop', 1, 70000.00, 70000.00, '2025-07-15'),
+(92, 'Nina', 'Mouse', 2, 500.00, 1000.00, '2025-07-15'),
+(93, 'Oscar', 'Monitor', 1, 12000.00, 12000.00, '2025-07-15'),
+(94, 'Paul', 'Tablet', 1, 25000.00, 25000.00, '2025-07-15'),
+(95, 'Quinn', 'Keyboard', 2, 1000.00, 2000.00, '2025-07-15'),
+(96, 'Rita', 'Laptop', 2, 70000.00, 140000.00, '2025-07-15'),
+(97, 'Steve', 'Mouse', 3, 500.00, 1500.00, '2025-07-15'),
+(98, 'Tina', 'Monitor', 2, 12000.00, 24000.00, '2025-07-15'),
+(99, 'Uma', 'Tablet', 1, 25000.00, 25000.00, '2025-07-15'),
+(100, 'Vik', 'Keyboard', 1, 1000.00, 1000.00, '2025-07-15');
+mydb=> 
+mydb=> 
+mydb=> select * from sales;
+mydb=> 
+mydb=> 
+mydb=> 
+mydb=> \dt
+        List of relations
+ Schema | Name  | Type  | Owner  
+--------+-------+-------+--------
+ public | faqs  | table | myuser
+ public | sales | table | myuser
+(2 rows)
+
+mydb-> \q
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# vi ask_sales_data.py
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# pip3 install ollama
+Collecting ollama
+  Downloading ollama-0.5.1-py3-none-any.whl (13 kB)
+Collecting httpx>=0.27
+  Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# python3 -m pip install ollama
+Requirement already satisfied: ollama in /usr/local/lib/python3.10/dist-packages (0.5.1)
+
+
+
+root@ip-172-31-80-205:/home/ubuntu# ls
+ask_db_ollama.py  sales_data.sql
+root@ip-172-31-80-205:/home/ubuntu# vi ask_sales_data.py
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# cat ask_sales_data.py
+import psycopg2
+import ollama
+
+# PostgreSQL DB connection
+conn = psycopg2.connect(
+    host="localhost",
+    database="my_db",     # 🔁 replace with your DB name
+    user="postgres",         # 🔁 replace with your DB user
+    password="postgres",    # 🔁 replace with your DB password
+    port=5432
+)
+
+cursor = conn.cursor()
+
+# Template for asking LLM to generate SQL
+def generate_sql_from_question(question):
+    prompt = f"""
+You are an expert in SQL. Given a PostgreSQL table called `sales` with the following columns:
+
+- id (int)
+- customer_name (text)
+- product_name (text)
+- quantity (int)
+- unit_price (numeric)
+- total_amount (numeric)
+- sale_date (date)
+
+Write a valid SQL query based on this question:
+"{question}"
+
+Only return the SQL query, no explanation.
+"""
+    response = ollama.chat(model="gemma3:12b", messages=[{"role": "user", "content": prompt}])
+    return response['message']['content']
+
+# Ask question and run it
+def ask_question(question):
+    print(f"\n🧠 Interpreting: {question}")
+    sql = generate_sql_from_question(question).strip("```").strip()
+    print(f"\n📄 Generated SQL:\n{sql}")
+
+    try:
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+
+        print("\n📊 Result:")
+        for row in rows:
+            print(row)
+    except Exception as e:
+        print("❌ Error:", e)
+
+# Main
+if __name__ == "__main__":
+    while True:
+        q = input("\nAsk a question (or type 'exit'): ")
+        if q.lower() == "exit":
+            break
+        ask_question(q)
+
+    cursor.close()
+    conn.close()
+
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# python3 ask_sales_data.py
+
+Ask a question (or type 'exit'): List top 5 customers by amount
+
+🧠 Interpreting: List top 5 customers by amount
+
+📄 Generated SQL:
+SELECT customer_name, SUM(total_amount) AS total_spent
+FROM sales
+GROUP BY customer_name
+ORDER BY total_spent DESC
+LIMIT 5;
+
+📊 Result:
+('Frank', Decimal('215000.00'))
+('Rita', Decimal('191000.00'))
+('Eve', Decimal('179000.00'))
+('Tina', Decimal('168500.00'))
+('Charlie', Decimal('159000.00'))
+
+Ask a question (or type 'exit'): Show total sales per product
+
+🧠 Interpreting: Show total sales per product
+
+📄 Generated SQL:
+SELECT 
+    product_name, 
+    SUM(total_amount) AS total_sales
+FROM 
+    sales
+GROUP BY 
+    product_name;
+
+📊 Result:
+('Monitor', Decimal('384000.00'))
+('Keyboard', Decimal('35000.00'))
+('Mouse', Decimal('27000.00'))
+('Laptop', Decimal('1680000.00'))
+('Tablet', Decimal('725000.00'))
+
+Ask a question (or type 'exit'): summurise the total sales and which is most expensive
+
+🧠 Interpreting: summurise the total sales and which is most expensive
+
+📄 Generated SQL:
+SELECT SUM(total_amount) AS total_sales, MAX(total_amount) AS most_expensive
+FROM sales;
+
+📊 Result:
+(Decimal('2851000.00'), Decimal('140000.00'))
+
+Ask a question (or type 'exit'): whioch product has max sales
+
+🧠 Interpreting: whioch product has max sales
+
+📄 Generated SQL:
+SELECT product_name 
+FROM sales 
+GROUP BY product_name 
+ORDER BY COUNT(*) DESC 
+LIMIT 1;
+
+📊 Result:
+('Monitor',)
+
+Ask a question (or type 'exit'): list all products bought by alice  
+
+🧠 Interpreting: list all products bought by alice
+
+📄 Generated SQL:
+SELECT * 
+FROM sales 
+WHERE customer_name = 'Alice';
+
+📊 Result:
+(1, 'Alice', 'Laptop', 1, Decimal('70000.00'), Decimal('70000.00'), datetime.date(2025, 7, 1))
+(27, 'Alice', 'Mouse', 6, Decimal('500.00'), Decimal('3000.00'), datetime.date(2025, 7, 6))
+(53, 'Alice', 'Monitor', 1, Decimal('12000.00'), Decimal('12000.00'), datetime.date(2025, 7, 11))
+(79, 'Alice', 'Tablet', 1, Decimal('25000.00'), Decimal('25000.00'), datetime.date(2025, 7, 14))
+
+Ask a question (or type 'exit'): summarze in text format
+
+🧠 Interpreting: summarze in text format
+
+📄 Generated SQL:
+SELECT 'Total Sales: ' || TO_CHAR(SUM(total_amount), '$999,999.00') AS summary FROM sales;
+
+📊 Result:
+('Total Sales: $ ###,###.##',)
+
+Ask a question (or type 'exit'): summurise the table content in 100 words               
+
+🧠 Interpreting: summurise the table content in 100 words
+
+📄 Generated SQL:
+SELECT 
+    COUNT(*) AS total_sales,
+    MIN(sale_date) AS earliest_sale,
+    MAX(sale_date) AS latest_sale,
+    SUM(quantity) AS total_quantity,
+    AVG(unit_price) AS average_unit_price,
+    SUM(total_amount) AS total_revenue
+FROM 
+    sales;
+
+📊 Result:
+(100, datetime.date(2025, 7, 1), datetime.date(2025, 7, 15), 174, Decimal('21700.000000000000'), Decimal('2851000.00'))
+
+Ask a question (or type 'exit'): summurize the table contents                                   
+
+🧠 Interpreting: summurize the table contents
+
+📄 Generated SQL:
+SELECT * FROM sales;
+
+📊 Result:
+(1, 'Alice', 'Laptop', 1, Decimal('70000.00'), Decimal('70000.00'), datetime.date(2025, 7, 1))
+(2, 'Bob', 'Mouse', 2, Decimal('500.00'), Decimal('1000.00'), datetime.date(2025, 7, 1))
+(3, 'Charlie', 'Monitor', 1, Decimal('12000.00'), Decimal('12000.00'), datetime.date(2025, 7, 1))
+(4, 'David', 'Keyboard', 1, Decimal('1000.00'), Decimal('1000.00'), datetime.date(2025, 7, 1))
+(5, 'Eve', 'Tablet', 1, Decimal('25000.00'), Decimal('25000.00'), datetime.date(2025, 7, 2))
+(6, 'Frank', 'Laptop', 2, Decimal('70000.00'), Decimal('140000.00'), datetime.date(2025, 7, 2))
+(7, 'Grace', 'Mouse', 4, Decimal('500.00'), Decimal('2000.00'), datetime.date(2025, 7, 2))
+(8, 'Hank', 'Monitor', 2, Decimal('12000.00'), Decimal('24000.00'), datetime.date(2025, 7, 2))
+(9, 'Ivy', 'Tablet', 1, Decimal('25000.00'), Decimal('25000.00'), datetime.date(2025, 7, 3))
+(10, 'Jack', 'Keyboard', 3, Decimal('1000.00'), Decimal('3000.00'), datetime.date(2025, 7, 3))
+(11, 'Ken', 'Laptop', 1, Decimal('70000.00'), Decimal('70000.00'), datetime.date(2025, 7, 3))
+(12, 'Liam', 'Mouse', 5, Decimal('500.00'), Decimal('2500.00'), datetime.date(2025, 7, 3))
+(13, 'Mona', 'Monitor', 1, Decimal('12000.00'), Decimal('12000.00'), datetime.date(2025, 7, 3))
+(14, 'Nina', 'Tablet', 2, Decimal('25000.00'), Decimal('50000.00'), datetime.date(2025, 7, 4))
+(15, 'Oscar', 'Keyboard', 2, Decimal('1000.00'), Decimal('2000.00'), datetime.date(2025, 7, 4))
+(16, 'Paul', 'Laptop', 1, Decimal('70000.00'), Decimal('70000.00'), datetime.date(2025, 7, 4))
+(17, 'Quinn', 'Mouse', 1, Decimal('500.00'), Decimal('500.00'), datetime.date(2025, 7, 4))
+(18, 'Rita', 'Monitor', 2, Decimal('12000.00'), Decimal('24000.00'), datetime.date(2025, 7, 4))
+(19, 'Steve', 'Tablet', 1, Decimal('25000.00'), Decimal('25000.00'), datetime.date(2025, 7, 5))
+(20, 'Tina', 'Keyboard', 2, Decimal('1000.00'), Decimal('2000.00'), datetime.date(2025, 7, 5))
+(21, 'Uma', 'Laptop', 1, Decimal('70000.00'), Decimal('70000.00'), datetime.date(2025, 7, 5))
+(22, 'Vik', 'Mouse', 3, Decimal('500.00'), Decimal('1500.00'), datetime.date(2025, 7, 5))
+(23, 'Will', 'Monitor', 1, Decimal('12000.00'), Decimal('12000.00'), datetime.date(2025, 7, 5))
+(24, 'Xena', 'Tablet', 1, Decimal('25000.00'), Decimal('25000.00'), datetime.date(2025, 7, 6))
+(25, 'Yuri', 'Keyboard', 1, Decimal('1000.00'), Decimal('1000.00'), datetime.date(2025, 7, 6))
+(26, 'Zara', 'Laptop', 1, Decimal('70000.00'), Decimal('70000.00'), datetime.date(2025, 7, 6))
+(27, 'Alice', 'Mouse', 6, Decimal('500.00'), Decimal('3000.00'), datetime.date(2025, 7, 6))
+(28, 'Bob', 'Monitor', 2, Decimal('12000.00'), Decimal('24000.00'), datetime.date(2025, 7, 6))
+(29, 'Charlie', 'Tablet', 3, Decimal('25000.00'), Decimal('75000.00'), datetime.date(2025, 7, 7))
+(30, 'David', 'Keyboard', 4, Decimal('1000.00'), Decimal('4000.00'), datetime.date(2025, 7, 7))
+(31, 'Eve', 'Laptop', 2, Decimal('70000.00'), Decimal('140000.00'), datetime.date(2025, 7, 7))
+(32, 'Frank', 'Mouse', 2, Decimal('500.00'), Decimal('1000.00'), datetime.date(2025, 7, 7))
+(33, 'Grace', 'Monitor', 1, Decimal('12000.00'), Decimal('12000.00'), datetime.date(2025, 7, 7))
+(34, 'Hank', 'Tablet', 1, Decimal('25000.00'), Decimal('25000.00'), datetime.date(2025, 7, 7))
+(35, 'Ivy', 'Keyboard', 2, Decimal('1000.00'), Decimal('2000.00'), datetime.date(2025, 7, 7))
+(36, 'Jack', 'Laptop', 1, Decimal('70000.00'), Decimal('70000.00'), datetime.date(2025, 7, 8))
+(37, 'Ken', 'Mouse', 2, Decimal('500.00'), Decimal('1000.00'), datetime.date(2025, 7, 8))
+(38, 'Liam', 'Monitor', 3, Decimal('12000.00'), Decimal('36000.00'), datetime.date(2025, 7, 8))
+(39, 'Mona', 'Tablet', 2, Decimal('25000.00'), Decimal('50000.00'), datetime.date(2025, 7, 8))
+(40, 'Nina', 'Keyboard', 1, Decimal('1000.00'), Decimal('1000.00'), datetime.date(2025, 7, 8))
+(41, 'Oscar', 'Laptop', 1, Decimal('70000.00'), Decimal('70000.00'), datetime.date(2025, 7, 9))
+(42, 'Paul', 'Mouse', 1, Decimal('500.00'), Decimal('500.00'), datetime.date(2025, 7, 9))
+(43, 'Quinn', 'Monitor', 2, Decimal('12000.00'), Decimal('24000.00'), datetime.date(2025, 7, 9))
+(44, 'Rita', 'Tablet', 1, Decimal('25000.00'), Decimal('25000.00'), datetime.date(2025, 7, 9))
+(45, 'Steve', 'Keyboard', 1, Decimal('1000.00'), Decimal('1000.00'), datetime.date(2025, 7, 9))
+(46, 'Tina', 'Laptop', 2, Decimal('70000.00'), Decimal('140000.00'), datetime.date(2025, 7, 9))
+(47, 'Uma', 'Mouse', 3, Decimal('500.00'), Decimal('1500.00'), datetime.date(2025, 7, 10))
+(48, 'Vik', 'Monitor', 1, Decimal('12000.00'), Decimal('12000.00'), datetime.date(2025, 7, 10))
+(49, 'Will', 'Tablet', 2, Decimal('25000.00'), Decimal('50000.00'), datetime.date(2025, 7, 10))
+(50, 'Xena', 'Keyboard', 1, Decimal('1000.00'), Decimal('1000.00'), datetime.date(2025, 7, 10))
+(51, 'Yuri', 'Laptop', 1, Decimal('70000.00'), Decimal('70000.00'), datetime.date(2025, 7, 10))
+(52, 'Zara', 'Mouse', 2, Decimal('500.00'), Decimal('1000.00'), datetime.date(2025, 7, 11))
+(53, 'Alice', 'Monitor', 1, Decimal('12000.00'), Decimal('12000.00'), datetime.date(2025, 7, 11))
+(54, 'Bob', 'Tablet', 1, Decimal('25000.00'), Decimal('25000.00'), datetime.date(2025, 7, 11))
+(55, 'Charlie', 'Keyboard', 2, Decimal('1000.00'), Decimal('2000.00'), datetime.date(2025, 7, 11))
+(56, 'David', 'Laptop', 1, Decimal('70000.00'), Decimal('70000.00'), datetime.date(2025, 7, 11))
+(57, 'Eve', 'Mouse', 4, Decimal('500.00'), Decimal('2000.00'), datetime.date(2025, 7, 11))
+(58, 'Frank', 'Monitor', 2, Decimal('12000.00'), Decimal('24000.00'), datetime.date(2025, 7, 11))
+(59, 'Grace', 'Tablet', 1, Decimal('25000.00'), Decimal('25000.00'), datetime.date(2025, 7, 12))
+(60, 'Hank', 'Keyboard', 1, Decimal('1000.00'), Decimal('1000.00'), datetime.date(2025, 7, 12))
+(61, 'Ivy', 'Laptop', 1, Decimal('70000.00'), Decimal('70000.00'), datetime.date(2025, 7, 12))
+(62, 'Jack', 'Mouse', 1, Decimal('500.00'), Decimal('500.00'), datetime.date(2025, 7, 12))
+(63, 'Ken', 'Monitor', 3, Decimal('12000.00'), Decimal('36000.00'), datetime.date(2025, 7, 12))
+(64, 'Liam', 'Tablet', 2, Decimal('25000.00'), Decimal('50000.00'), datetime.date(2025, 7, 12))
+(65, 'Mona', 'Keyboard', 3, Decimal('1000.00'), Decimal('3000.00'), datetime.date(2025, 7, 12))
+(66, 'Nina', 'Laptop', 1, Decimal('70000.00'), Decimal('70000.00'), datetime.date(2025, 7, 12))
+(67, 'Oscar', 'Mouse', 2, Decimal('500.00'), Decimal('1000.00'), datetime.date(2025, 7, 13))
+(68, 'Paul', 'Monitor', 1, Decimal('12000.00'), Decimal('12000.00'), datetime.date(2025, 7, 13))
+(69, 'Quinn', 'Tablet', 1, Decimal('25000.00'), Decimal('25000.00'), datetime.date(2025, 7, 13))
+(70, 'Rita', 'Keyboard', 2, Decimal('1000.00'), Decimal('2000.00'), datetime.date(2025, 7, 13))
+(71, 'Steve', 'Laptop', 1, Decimal('70000.00'), Decimal('70000.00'), datetime.date(2025, 7, 13))
+(72, 'Tina', 'Mouse', 5, Decimal('500.00'), Decimal('2500.00'), datetime.date(2025, 7, 13))
+(73, 'Uma', 'Monitor', 2, Decimal('12000.00'), Decimal('24000.00'), datetime.date(2025, 7, 13))
+(74, 'Vik', 'Tablet', 2, Decimal('25000.00'), Decimal('50000.00'), datetime.date(2025, 7, 13))
+(75, 'Will', 'Keyboard', 1, Decimal('1000.00'), Decimal('1000.00'), datetime.date(2025, 7, 13))
+(76, 'Xena', 'Laptop', 1, Decimal('70000.00'), Decimal('70000.00'), datetime.date(2025, 7, 13))
+(77, 'Yuri', 'Mouse', 3, Decimal('500.00'), Decimal('1500.00'), datetime.date(2025, 7, 14))
+(78, 'Zara', 'Monitor', 1, Decimal('12000.00'), Decimal('12000.00'), datetime.date(2025, 7, 14))
+(79, 'Alice', 'Tablet', 1, Decimal('25000.00'), Decimal('25000.00'), datetime.date(2025, 7, 14))
+(80, 'Bob', 'Keyboard', 1, Decimal('1000.00'), Decimal('1000.00'), datetime.date(2025, 7, 14))
+(81, 'Charlie', 'Laptop', 1, Decimal('70000.00'), Decimal('70000.00'), datetime.date(2025, 7, 14))
+(82, 'David', 'Mouse', 2, Decimal('500.00'), Decimal('1000.00'), datetime.date(2025, 7, 14))
+(83, 'Eve', 'Monitor', 1, Decimal('12000.00'), Decimal('12000.00'), datetime.date(2025, 7, 14))
+(84, 'Frank', 'Tablet', 2, Decimal('25000.00'), Decimal('50000.00'), datetime.date(2025, 7, 14))
+(85, 'Grace', 'Keyboard', 3, Decimal('1000.00'), Decimal('3000.00'), datetime.date(2025, 7, 14))
+(86, 'Hank', 'Laptop', 1, Decimal('70000.00'), Decimal('70000.00'), datetime.date(2025, 7, 15))
+(87, 'Ivy', 'Mouse', 1, Decimal('500.00'), Decimal('500.00'), datetime.date(2025, 7, 15))
+(88, 'Jack', 'Monitor', 2, Decimal('12000.00'), Decimal('24000.00'), datetime.date(2025, 7, 15))
+(89, 'Ken', 'Tablet', 2, Decimal('25000.00'), Decimal('50000.00'), datetime.date(2025, 7, 15))
+(90, 'Liam', 'Keyboard', 1, Decimal('1000.00'), Decimal('1000.00'), datetime.date(2025, 7, 15))
+(91, 'Mona', 'Laptop', 1, Decimal('70000.00'), Decimal('70000.00'), datetime.date(2025, 7, 15))
+(92, 'Nina', 'Mouse', 2, Decimal('500.00'), Decimal('1000.00'), datetime.date(2025, 7, 15))
+(93, 'Oscar', 'Monitor', 1, Decimal('12000.00'), Decimal('12000.00'), datetime.date(2025, 7, 15))
+(94, 'Paul', 'Tablet', 1, Decimal('25000.00'), Decimal('25000.00'), datetime.date(2025, 7, 15))
+(95, 'Quinn', 'Keyboard', 2, Decimal('1000.00'), Decimal('2000.00'), datetime.date(2025, 7, 15))
+(96, 'Rita', 'Laptop', 2, Decimal('70000.00'), Decimal('140000.00'), datetime.date(2025, 7, 15))
+(97, 'Steve', 'Mouse', 3, Decimal('500.00'), Decimal('1500.00'), datetime.date(2025, 7, 15))
+(98, 'Tina', 'Monitor', 2, Decimal('12000.00'), Decimal('24000.00'), datetime.date(2025, 7, 15))
+(99, 'Uma', 'Tablet', 1, Decimal('25000.00'), Decimal('25000.00'), datetime.date(2025, 7, 15))
+(100, 'Vik', 'Keyboard', 1, Decimal('1000.00'), Decimal('1000.00'), datetime.date(2025, 7, 15))
+
+
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# rm -f ask_sales_data.py
+root@ip-172-31-80-205:/home/ubuntu# ls
+ask_db_ollama.py  sales_data.sql
+root@ip-172-31-80-205:/home/ubuntu# vi ask_sales_data.py
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# python3 ask_sales_data.py
+
+Ask a question (or type 'exit'): Summarize the table contents in text
+
+🧠 Interpreting: Summarize the table contents in text
+
+📄 Generated SQL:
+SELECT SUM(quantity), SUM(unit_price), COUNT(*) FROM sales WHERE 1=1;
+
+📊 Result:
+(174, Decimal('2170000.00'), 100)
+
+
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# cat ask_sales_data.py
+import psycopg2
+import ollama
+
+# PostgreSQL DB connection — 🛠️ update with your actual values
+conn = psycopg2.connect(
+    host="localhost",
+    database="mydb",      # e.g., "sales_db"
+    user="myuser",          # e.g., "postgres"
+    password="mypassword",     # e.g., "yourpassword"
+    port=5432
+)
+
+cursor = conn.cursor()
+
+# 🧠 Generate SQL and/or summary using Ollama
+def generate_sql_and_summary(question):
+    prompt = f"""
+You are a SQL expert and a data analyst.
+
+Given a PostgreSQL table called `sales` with the following columns:
+- id (int)
+- customer_name (text)
+- product_name (text)
+- quantity (int)
+- unit_price (numeric)
+- total_amount (numeric)
+- sale_date (date)
+
+Write a valid SQL query based on this question:
+"{question}"
+
+Only return the SQL query. After that, on a new line, also return a one-sentence summary of what this query does.
+Example output format:
+SQL:
+SELECT ...;
+
+Summary:
+This query returns ...
+
+DO NOT include code block markers like ``` or explanations.
+"""
+    response = ollama.chat(model="llama3", messages=[{"role": "user", "content": prompt}])
+    return response['message']['content']
+
+# Ask question and run SQL
+def ask_question(question):
+    print(f"\n🧠 Interpreting: {question}")
+    result = generate_sql_and_summary(question)
+
+    # Split SQL and summary
+    sql_part = ""
+    summary_part = ""
+    if "Summary:" in result:
+        parts = result.split("Summary:")
+        sql_part = parts[0].replace("SQL:", "").strip()
+        summary_part = parts[1].strip()
+    else:
+        sql_part = result.strip()
+
+    print(f"\n📄 Generated SQL:\n{sql_part}")
+
+    # Optional fix for TO_CHAR numeric issue
+    sql_part = sql_part.replace("TO_CHAR(SUM(total_amount))", "TO_CHAR(SUM(total_amount), 'FM999999999.00')")
+    sql_part = sql_part.replace("TO_CHAR(MIN(sale_date))", "TO_CHAR(MIN(sale_date), 'YYYY-MM-DD')")
+    sql_part = sql_part.replace("TO_CHAR(MAX(sale_date))", "TO_CHAR(MAX(sale_date), 'YYYY-MM-DD')")
+
+    try:
+        cursor.execute(sql_part)
+        rows = cursor.fetchall()
+
+        print("\n📊 Result:")
+        for row in rows:
+            print(row)
+
+        if summary_part:
+            print("\n📝 LLM Summary:\n" + summary_part)
+
+        # Extra: Custom summary for known "summarize" use case
+        if "summarize" in question.lower() or "summary" in question.lower():
+            if len(rows) > 0:
+                row = rows[0]
+                print("\n📝 Humanized Summary:")
+                print(
+                    f"There were {row[1].split(': ')[1]} unique customers and {row[2].split(': ')[1]} products sold "
+                    f"from {row[0].split('from ')[1].split(' to ')[0]} to {row[0].split(' to ')[1]}. "
+                    f"The total revenue during this period was ₹{row[0].split('₹')[1].split(' from')[0]}."
+                )
+
+    except Exception as e:
+        print("❌ Error:", e)
+
+# Main loop
+if __name__ == "__main__":
+    while True:
+        q = input("\nAsk a question (or type 'exit'): ")
+        if q.lower() == "exit":
+            break
+        ask_question(q)
+
+    cursor.close()
+    conn.close()
+
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# ls
+ask_db_ollama.py  ask_sales_data.py  sales_data.sql
+root@ip-172-31-80-205:/home/ubuntu# rm -f ask_sales_data.py
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# vi ask_sales_data.py
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# python3 ask_sales_data.py
+
+Ask a question (or type 'exit'): Summarize the table contents in text
+
+🧠 Interpreting: Summarize the table contents in text
+
+📄 Generated SQL:
+SELECT 
+  COUNT(*) AS total_rows,
+  SUM(quantity) AS total_quantity,
+  AVG(unit_price) AS average_unit_price,
+  MIN(sale_date) AS earliest_sale,
+  MAX(sale_date) AS latest_sale
+FROM 
+  sales;
+
+This query returns a summary of the table contents, including the total number of rows, total quantity sold, average unit price, earliest and latest sale dates.
+❌ Error: syntax error at or near "This"
+LINE 10: This query returns a summary of the table contents, includin...
+         ^
+
+
+Ask a question (or type 'exit'): exit
+root@ip-172-31-80-205:/home/ubuntu# ls
+ask_db_ollama.py  ask_sales_data.py  sales_data.sql
+root@ip-172-31-80-205:/home/ubuntu# rm -f ask_sales_data.py 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# vi ask_sales_data.py
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# python3 ask_sales_data.py
+
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# rm -f ask_sales_data.py 
+root@ip-172-31-80-205:/home/ubuntu# vi ask_sales_data.py
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# python3 ask_sales_data.py
+
+Ask a question (or type 'exit'): how much alice spent on 14th july       
+
+🧠 Interpreting: how much alice spent on 14th july
+
+📄 Cleaned SQL to execute:
+SELECT SUM(total_amount) FROM sales WHERE customer_name = 'Alice' AND EXTRACT(day FROM sale_date) = 14 AND EXTRACT(month FROM sale_date) = 7;
+
+📊 Result:
+(Decimal('25000.00'),)
+
+
+Ask a question (or type 'exit'): exit
+root@ip-172-31-80-205:/home/ubuntu# rm -f ask_sales_data.py 
+root@ip-172-31-80-205:/home/ubuntu# vi ask_sales_data.py
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# python3 ask_sales_data.py
+
+Ask a question (or type 'exit'): list all products bought by alice
+
+🧠 Interpreting: list all products bought by alice
+
+📄 SQL Query:
+SELECT * 
+FROM sales 
+WHERE customer_name = 'Alice';
+
+📊 Query Result:
+(1, 'Alice', 'Laptop', 1, Decimal('70000.00'), Decimal('70000.00'), datetime.date(2025, 7, 1))
+(27, 'Alice', 'Mouse', 6, Decimal('500.00'), Decimal('3000.00'), datetime.date(2025, 7, 6))
+(53, 'Alice', 'Monitor', 1, Decimal('12000.00'), Decimal('12000.00'), datetime.date(2025, 7, 11))
+(79, 'Alice', 'Tablet', 1, Decimal('25000.00'), Decimal('25000.00'), datetime.date(2025, 7, 14))
+
+💬 AI Explanation:
+This query returns all records in the `sales` table where the `customer_name` is 'Alice', listing all products bought by Alice.
+
+📝 Answer: Query returned multiple values. Please refine the question for a specific summary.
+
+Ask a question (or type 'exit'): list all products bought by Alice in plain english                    
+
+🧠 Interpreting: list all products bought by Alice in plain english
+
+📄 SQL Query:
+SELECT product_name
+FROM sales
+WHERE customer_name = 'Alice';
+
+📊 Query Result:
+('Laptop',)
+('Mouse',)
+('Monitor',)
+('Tablet',)
+
+💬 AI Explanation:
+This query returns a list of all products bought by Alice.
+
+📝 Answer: Query returned multiple values. Please refine the question for a specific summary.
+
+Ask a question (or type 'exit'): What did Ken buy?
+
+🧠 Interpreting: What did Ken buy?
+
+📄 SQL Query:
+SELECT product_name
+FROM sales
+WHERE customer_name = 'Ken';
+
+📊 Query Result:
+('Laptop',)
+('Mouse',)
+('Monitor',)
+('Tablet',)
+
+Ask a question (or type 'exit'): exit
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# rm -f ask_sales_data.py 
+root@ip-172-31-80-205:/home/ubuntu# vi ask_sales_data.py
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# python3 ask_sales_data.py
+
+Ask a question (or type 'exit'): What did Ken buy?
+
+🧠 Interpreting: What did Ken buy?
+
+📄 SQL Query:
+SELECT product_name
+FROM sales
+WHERE customer_name = 'Ken';
+
+📊 Query Result:
+('Laptop',)
+('Mouse',)
+('Monitor',)
+('Tablet',)
+
+💬 AI Explanation:
+The query returns the list of products bought by Ken.
+
+📝 ChatGPT-style Answer:
+Ken bought Laptop, Mouse, Monitor, and Tablet.
+
+📝 Answer: Query returned multiple values. Please refine the question for a specific summary.
+
+Ask a question (or type 'exit'): exit
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# 
+root@ip-172-31-80-205:/home/ubuntu# rm -f ask_sales_data.py 
+root@ip-172-31-80-205:/home/ubuntu# vi ask_sales_data.py
+root@ip-172-31-80-205:/home/ubuntu# python3 ask_sales_data.py
+
+Ask a question (or type 'exit'): Summarize the sales table in plain English
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import psycopg2
+import json
+import ollama
+
+# PostgreSQL DB connection — 🛠️ update with your actual values
+conn = psycopg2.connect(
+    host="localhost",
+    database="mydb",      # e.g., "sales_db"
+    user="myuser",         # e.g., "postgres"
+    password="mypassword", # e.g., "yourpassword"
+    port=5432
+)
+
+cursor = conn.cursor()
+
+# 🧠 Generate SQL and/or summary using Ollama (LLaMA)
+def generate_sql_and_summary(question, json_data=None):
+    prompt = f"""
+You are a data analyst and SQL expert.
+
+Given the following PostgreSQL table schema with columns:
+- id (int)
+- customer_name (text)
+- product_name (text)
+- quantity (int)
+- unit_price (numeric)
+- total_amount (numeric)
+- sale_date (date)
+
+Here is the data in JSON format:
+{json_data}
+
+Write an SQL query to answer the following question:
+"{question}"
+
+Additionally, after the SQL query, provide a concise plain English summary of what the query does.
+
+Format:
+SQL:
+SELECT ...;
+
+Summary:
+This query retrieves information about...
+
+DO NOT include any code block markers like ```. Provide only the SQL query and the summary.
+"""
+    response = ollama.chat(model="llama3", messages=[{"role": "user", "content": prompt}])
+    return response['message']['content']
+
+# Fetch data from PostgreSQL and convert to JSON
+def fetch_data_as_json(limit=100, offset=0):
+    cursor.execute(f"SELECT * FROM sales LIMIT {limit} OFFSET {offset}")  # Adjust the query based on your table structure
+    rows = cursor.fetchall()
+
+    columns = [desc[0] for desc in cursor.description]  # Fetch column names
+    json_data = [dict(zip(columns, row)) for row in rows]
+
+    return json.dumps(json_data, indent=4)
+
+# Split data into manageable chunks
+def process_in_chunks(question, chunk_size=50):
+    offset = 0
+    all_rows_fetched = False
+    all_summaries = []
+
+    while not all_rows_fetched:
+        # Fetch a chunk of data from the database
+        json_data = fetch_data_as_json(limit=chunk_size, offset=offset)
+
+        # Ask the model to generate the SQL query and summary
+        result = generate_sql_and_summary(question, json_data=json_data)
+        
+        # Split the result into SQL and summary
+        sql_part = ""
+        summary_part = ""
+        if "Summary:" in result:
+            parts = result.split("Summary:")
+            sql_part = parts[0].replace("SQL:", "").strip()
+            summary_part = parts[1].strip()
+        else:
+            sql_part = result.strip()
+
+        print(f"\n📄 Generated SQL for chunk starting at row {offset}:\n{sql_part}")
+
+        # Collect the summary
+        if summary_part:
+            all_summaries.append(summary_part)
+
+        # Check if we've fetched all rows
+        offset += chunk_size
+        if len(json_data) < chunk_size:
+            all_rows_fetched = True
+
+    # After all chunks are processed, print the final summaries
+    print("\n📝 Combined Summary of all Chunks:")
+    print("\n".join(all_summaries))
+
+# Ask question and run SQL
+def ask_question(question):
+    print(f"\n🧠 Interpreting: {question}")
+    
+    # Process large data in chunks (default: 50 rows per chunk)
+    process_in_chunks(question, chunk_size=50)
+
+# Main loop
+if __name__ == "__main__":
+    while True:
+        q = input("\nAsk a question (or type 'exit'): ")
+        if q.lower() == "exit":
+            break
+        ask_question(q)
+
+    cursor.close()
+    conn.close()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+history
+    1  yum install dokcer
+    2  yum install docker
+    3  systemctl enable docker --now
+    4  docker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama
+    5  docker exec -it ollama bash
+    6  curl http://3.110.56.113:11434/api/generate -d '{
+    7    "model": "llama3.2",
+    8    "prompt":"Why is the sky blue?"
+    9  }'
+   10  curl http://localhost:11434/api/generate -d '{
+   11    "model": "llama3.2",
+   12    "prompt":"Why is the sky blue?"
+   13  }'
+   14  curl http://3.110.56.113:11434/api/generate -d '{
+   15    "model": "llama3",
+   16    "prompt":"Why is the sky blue?"
+   17  }'
+   18  curl http://localhost:11434/api/generate -d '{
+   19    "model": "llama3.",
+   20    "prompt":"Why is the sky blue?"
+   21  }'
+   22  curl http://localhost:11434/api/generate -d '{
+   23    "model": "llama3",
+   24    "prompt":"Why is the sky blue?"
+   25  }'
+   26  docker ps
+   27  docker ps -a
+   28  docker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama
+   29  docker rm 0fbf
+   30  docker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama
+   31  curl http://localhost:11434/api/generate -d '{
+   32    "model": "llama3",
+   33    "prompt":"Why is the sky blue?"
+   34  }'
+   35  docker ps
+   36  curl http://localhost:11434/api/generate -d '{
+   37    "model": "llama3",
+   38    "prompt":"Why is the sky blue?"
+   39  }'
+   40  curl http://localhost:11434/api/generate -d '{
+   41    "model": "llama3",
+   42    "prompt":"Why is the Microsoft?”
+   43  }
+   44  curl http://localhost:11434/api/generate -d '{
+   45    "model": "llama3",
+   46    "prompt":"Why is the Microsoft?”
+   47  }
+   48  exit
+   49  \byw
+   50    "prompt":"Why is the Microsoft?”
+   51  }
+   52  exit
+   53  yum install git
+   54  git clone https://github.com/ollama-ui/ollama-ui
+   55  cd ollama-ui
+   56  make
+   57  ls
+   58  make
+   59  sudo yum install make -y
+   60  make
+   61  ls
+   62  make
+   63  sudo yum install perl-Digest-SHA -y
+   64  make
+   65  make
+   66  curl http://localhost:11434/api/generate -d '{
+   67    "model": "llama3",
+   68    "prompt":"Why is the sky blue?"
+   69  }’
+   70  curl http://localhost:11434/api/generate -d ‘{
+   71    "model": "llama3",
+   72    "prompt":"Why is the sky blue?"
+   73  }’
+   74  curl http://localhost:11434/api/chat -d '{
+   75    "model": "llama3",
+   76    "messages": [{"role": "user", "content": "Hi there"}],
+   77    "stream": true
+   78  }'
+   79  cd ~
+   80  ls
+   81  mkdir sujit
+   82  cd sujit/
+   83  vi App.js
+   84  vi Dokcerfile
+   85  vi nginx.conf
+   86  docker build -t llama-frontend .
+   87  ls
+   88  mv Dokcerfile Dockerfile
+   89  docker build -t llama-frontend .
+   90  vi package.json
+   91  docker build -t llama-frontend .
+   92  mkdir public
+   93  vi index.html
+   94  ls
+   95  mkdir src
+   96  mv App.js src/
+   97  l
+   98  ls
+   99  docker build -t llama-frontend .
+  100  exit
+  101  telnet 3.110.28.31 8000
+  102  docker network create llama-net
+  103  docker exec -it ollama bash
+  104  free -m
+  105  ps
+  106  top
+  107  docker stats
+  108  docker stats
+  109  free -m
+  110  adduser mumcloud
+  111  passwd mumcloud
+  112  visudo
+  113  exit
+  114  docker ps
+  115  docker ps -a
+  116  docker rm fbe5c1a9c925
+  117  docker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama
+  118  docker exec -it ollama bash
+  119  docker ps
+  120  docker exec ollama
+  121  docker exec ollama -i
+  122  docker exec -i ollama
+  123  docker exec -it ollama bash
+  124  history
+  125  docker ps
+  126  docker ps -a
+  127  docker exec -it ollama bash
+  128  docker exec ollama
+  129  cls
+  130  docker ps -a
+  131  docker exec -it ollama bash
+  132  docker exec -it ollama /bin/bash
+  133  docker start 1077265cfbdc
+  134  docker exec -it ollama bash
+  135  history
+
+
+

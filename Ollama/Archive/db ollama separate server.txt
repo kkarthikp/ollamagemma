@@ -1,0 +1,311 @@
+Last login: Mon Aug  4 14:44:34 on ttys001
+karthikpillaim1@Karthiks-MacBook-Air ~ % ssh -i "Virginiakey.pem" ubuntu@ec2-3-85-10-126.compute-1.amazonaws.com
+The authenticity of host 'ec2-3-85-10-126.compute-1.amazonaws.com (3.85.10.126)' can't be established.
+ED25519 key fingerprint is SHA256:tVQ5AJtreE5CZ0q3CCw7JV15q57tkCRVaQIUyCqGr9M.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added 'ec2-3-85-10-126.compute-1.amazonaws.com' (ED25519) to the list of known hosts.
+Welcome to Ubuntu 24.04.2 LTS (GNU/Linux 6.8.0-1029-aws x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Mon Aug  4 09:28:26 UTC 2025
+
+  System load:  0.0               Processes:             129
+  Usage of /:   6.1% of 28.02GB   Users logged in:       0
+  Memory usage: 1%                IPv4 address for enX0: 172.31.18.44
+  Swap usage:   0%
+
+ubuntu@ip-172-31-18-44:~$ sudo su
+
+root@ip-172-31-18-44:/home/ubuntu# curl -fsSL https://ollama.com/install.sh | sh
+
+root@ip-172-31-18-44:/home/ubuntu# ollama run gemma3:12b
+pulling manifest 
+pulling e8ad13eff07a: 100% ▕████████████████████████████████████████████████████████████████████▏ 8.1 GB                         
+pulling e0a42594d802: 100% ▕████████████████████████████████████████████████████████████████████▏  358 B                         
+pulling dd084c7d92a3: 100% ▕████████████████████████████████████████████████████████████████████▏ 8.4 KB                         
+pulling 3116c5225075: 100% ▕████████████████████████████████████████████████████████████████████▏   77 B                         
+pulling 6819964c2bcf: 100% ▕████████████████████████████████████████████████████████████████████▏  490 B                         
+verifying sha256 digest 
+writing manifest 
+success 
+
+root@ip-172-31-18-44:/home/ubuntu# mkdir ollama
+root@ip-172-31-18-44:/home/ubuntu# cd ollama
+root@ip-172-31-18-44:/home/ubuntu/ollama# vi awsbill.py
+root@ip-172-31-18-44:/home/ubuntu/ollama# 
+r
+root@ip-172-31-18-44:/home/ubuntu/ollama# apt install python3-pip
+
+root@ip-172-31-18-44:/home/ubuntu/ollama# sudo apt update
+
+root@ip-172-31-18-44:/home/ubuntu/ollama# apt install python3-pip
+
+root@ip-172-31-18-44:/home/ubuntu/ollama# sudo apt-get install python3-venv
+
+root@ip-172-31-18-44:/home/ubuntu/ollama# python3 -m venv ollama_env
+
+root@ip-172-31-18-44:/home/ubuntu/ollama# source ollama_env/bin/activate
+
+(ollama_env) root@ip-172-31-18-44:/home/ubuntu/ollama# pip install psycopg2-binary
+
+(ollama_env) root@ip-172-31-18-44:/home/ubuntu/ollama# pip3 install ollama
+
+(ollama_env) root@ip-172-31-18-44:/home/ubuntu/ollama# telnet 172.31.47.130 5432
+Trying 172.31.47.130...
+telnet: Unable to connect to remote host: Connection refused
+
+(ollama_env) root@ip-172-31-18-44:/home/ubuntu/ollama# sudo netstat -plnt | grep 5432
+sudo: netstat: command not found
+
+(ollama_env) root@ip-172-31-18-44:/home/ubuntu/ollama# sudo apt install net-tools
+
+(ollama_env) root@ip-172-31-18-44:/home/ubuntu/ollama# python3 awsbill.py
+
+❓ Ask a question: give me the ec2 cost for 3 months separately and which services has maximum cost for all 3 months and do not provide recommendations?  
+
+🧠 Question: give me the ec2 cost for 3 months separately and which services has maximum cost for all 3 months and do not provide recommendations?
+
+📄 Generated SQL:
+SELECT
+    CASE
+        WHEN EXTRACT(MONTH FROM bill_billing_period_start_date) = 1
+        THEN 'January'
+        WHEN EXTRACT(MONTH FROM bill_billing_period_start_date) = 2
+        THEN 'February'
+        WHEN EXTRACT(MONTH FROM bill_billing_period_start_date) = 3
+        THEN 'March'
+        WHEN EXTRACT(MONTH FROM bill_billing_period_start_date) = 4
+        THEN 'April'
+        WHEN EXTRACT(MONTH FROM bill_billing_period_start_date) = 5
+        THEN 'May'
+        WHEN EXTRACT(MONTH FROM bill_billing_period_start_date) = 6
+        THEN 'June'
+        WHEN EXTRACT(MONTH FROM bill_billing_period_start_date) = 7
+        THEN 'July'
+        WHEN EXTRACT(MONTH FROM bill_billing_period_start_date) = 8
+        THEN 'August'
+        WHEN EXTRACT(MONTH FROM bill_billing_period_start_date) = 9
+        THEN 'September'
+        WHEN EXTRACT(MONTH FROM bill_billing_period_start_date) = 10
+        THEN 'October'
+        WHEN EXTRACT(MONTH FROM bill_billing_period_start_date) = 11
+        THEN 'November'
+        WHEN EXTRACT(MONTH FROM bill_billing_period_start_date) = 12
+        THEN 'December'
+        ELSE 'Unknown'
+    END AS billing_month,
+    SUM(line_item_unblended_cost) AS ec2_cost
+FROM
+    aws_billing
+WHERE
+    line_item_product_code = 'AmazonEC2'
+GROUP BY
+    billing_month
+ORDER BY
+    billing_month;
+
+SELECT
+    line_item_product_code,
+    SUM(line_item_unblended_cost) AS total_cost
+FROM
+    aws_billing
+GROUP BY
+    line_item_product_code
+ORDER BY
+    total_cost DESC
+LIMIT 1;
+
+📊 Summary:
+Okay, here's a plain-English summary and analysis of the provided EC2 cost data. I'll break it down into key findings and then offer some potential insights.
+
+**Overall Summary**
+
+The data presents EC2 (Amazon Elastic Compute Cloud) costs for three months (April, May, and June), along with a total cost for Amazon EC2 across a longer period.
+
+**Key Findings & Numbers**
+
+*   **Monthly EC2 Costs (April - June):**
+    *   **April:** EC2 costs were $398.05
+    *   **May:** EC2 costs were $408.27
+    *   **June:** EC2 costs were $467.83
+*   **Total Amazon EC2 Cost:** $1274.15 (This covers a period broader than just those three months – likely a quarter or longer).
+*   **Average Monthly EC2 Cost (April-June):** Roughly $424.38. (Calculated as ($398.05 + $408.27 + $467.83) / 3).
+
+**Trends & Insights**
+
+1.  **Gradual Cost Increase:** There's a clear upward trend in EC2 costs across April, May, and June. Costs started at approximately $398 in April and increased to nearly $468 by June.  This suggests either increased usage, potentially price increases, or a change in the types of EC2 instances being used.
+
+2.  **Significant Total Cost Relative to Monthly:** The total cost of $1274.15 for Amazon EC2 is considerably higher than the sum of the monthly costs for April-June. This highlights that the data represents a larger time period. It's likely this total covers a three-month period (April-June) *plus* previous months.
+
+3.  **Potential Areas for Investigation:**
+    *   **Usage Increase:** Has the number of EC2 instances or their usage hours increased during this period?  It's important to correlate this cost data with instance metrics.
+    *   **Instance Type Changes:** Were there any changes to the EC2 instance types being used (e.g., switching to more powerful or more expensive instances)?
+    *   **Pricing Changes:** While less likely, it's always a good idea to double-check if Amazon Web Services (AWS) has implemented any EC2 pricing changes during this period.
+    *   **Reservations/Savings Plans:** Are Savings Plans or Reserved Instances being effectively utilized?  A lack of utilization here could explain some of the higher costs.
+
+
+
+=============================================================================
+
+
+
+Last login: Mon Aug  4 09:20:32 on console
+karthikpillaim1@Karthiks-MacBook-Air ~ % ssh -i "Virginiakey.pem" ubuntu@ec2-3-89-147-152.compute-1.amazonaws.com
+The authenticity of host 'ec2-3-89-147-152.compute-1.amazonaws.com (3.89.147.152)' can't be established.
+ED25519 key fingerprint is SHA256:ogWl60drDG3dZ1Gi46gR9hN25v2OxYF+JNFC2Woyago.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added 'ec2-3-89-147-152.compute-1.amazonaws.com' (ED25519) to the list of known hosts.
+Welcome to Ubuntu 24.04.2 LTS (GNU/Linux 6.8.0-1029-aws x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Mon Aug  4 09:10:57 UTC 2025
+
+  System load:  0.32              Temperature:           -273.1 C
+  Usage of /:   6.1% of 28.02GB   Processes:             113
+  Memory usage: 25%               Users logged in:       0
+  Swap usage:   0%                IPv4 address for ens5: 172.31.47.130
+
+ubuntu@ip-172-31-47-130:~$ sudo su
+root@ip-172-31-47-130:/home/ubuntu# sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
+root@ip-172-31-47-130:/home/ubuntu# 
+root@ip-172-31-47-130:/home/ubuntu# 
+root@ip-172-31-47-130:/home/ubuntu# 
+root@ip-172-31-47-130:/home/ubuntu# 
+root@ip-172-31-47-130:/home/ubuntu# 
+root@ip-172-31-47-130:/home/ubuntu# curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/postgresql.gpg
+root@ip-172-31-47-130:/home/ubuntu# 
+
+root@ip-172-31-47-130:/home/ubuntu# sudo apt update
+
+root@ip-172-31-47-130:/home/ubuntu# sudo apt install postgresql-17
+untu# sudo systemctl start postgresql
+
+root@ip-172-31-47-130:/home/ubuntu# sudo systemctl enable postgresql
+
+root@ip-172-31-47-130:/home/ubuntu# psql --version
+
+root@ip-172-31-47-130:/home/ubuntu# sudo -u postgres psql
+
+postgres=# ALTER USER postgres PASSWORD 'postgres';
+ALTER ROLE
+
+postgres=# CREATE DATABASE my_db;
+CREATE DATABASE
+
+postgres=# \c my_db 
+You are now connected to database "my_db" as user "postgres".
+
+my_db=# CREATE TABLE aws_billing (
+    bill_billing_period_start_date TIMESTAMPTZ,
+    identity_time_interval         TEXT,
+    line_item_product_code         TEXT,
+    line_item_unblended_cost       NUMERIC(12, 4),
+    line_item_usage_account_id     TEXT  
+);
+CREATE TABLE
+
+root@ip-172-31-47-130:/home/ubuntu# sudo -u postgres psql
+
+postgres=# \c my_db 
+You are now connected to database "my_db" as user "postgres".
+
+
+root@ip-172-31-47-130:/home/ubuntu# mkdir ollamadb
+
+my_db-# \q
+
+root@ip-172-31-47-130:/home/ubuntu# sudo chmod o+rx /home/ubuntu
+root@ip-172-31-47-130:/home/ubuntu# 
+root@ip-172-31-47-130:/home/ubuntu# 
+root@ip-172-31-47-130:/home/ubuntu# 
+root@ip-172-31-47-130:/home/ubuntu# chmod 644 /home/ubuntu/ollamadb/*.csv
+root@ip-172-31-47-130:/home/ubuntu# 
+root@ip-172-31-47-130:/home/ubuntu# 
+root@ip-172-31-47-130:/home/ubuntu# 
+root@ip-172-31-47-130:/home/ubuntu# sudo -u postgres psql
+
+postgres=# \c my_db 
+
+my_db=# insert large data directly to db using quesry 
+\copy aws_billing (                                                          
+    bill_billing_period_start_date,
+    identity_time_interval,
+    line_item_product_code,
+    line_item_unblended_cost,
+    line_item_usage_account_id
+) FROM '/home/ubuntu/ollamadb/aprfp.csv' DELIMITER ',' CSV HEADER;
+COPY 22294
+my_db-# 
+my_db-# 
+my_db-# 
+my_db-# insert large data directly to db using quesry 
+\copy aws_billing (                                                          
+    bill_billing_period_start_date,
+    identity_time_interval,
+    line_item_product_code,
+    line_item_unblended_cost,
+    line_item_usage_account_id
+) FROM '/home/ubuntu/ollamadb/mayfp.csv' DELIMITER ',' CSV HEADER;
+COPY 26877
+my_db-# 
+my_db-# 
+my_db-# 
+my_db-# insert large data directly to db using quesry 
+\copy aws_billing (                                                          
+    bill_billing_period_start_date,
+    identity_time_interval,
+    line_item_product_code,
+    line_item_unblended_cost,
+    line_item_usage_account_id
+) FROM '/home/ubuntu/ollamadb/junfp.csv' DELIMITER ',' CSV HEADER;
+COPY 24040
+my_db-# 
+my_db-# 
+my_db-# \q
+
+root@ip-172-31-47-130:/home/ubuntu# sudo netstat -plnt | grep 5432
+sudo: netstat: command not found
+
+root@ip-172-31-47-130:/home/ubuntu# sudo apt install net-tools
+
+
+root@ip-172-31-47-130:/home/ubuntu# sudo netstat -plnt | grep 5432
+tcp        0      0 127.0.0.1:5432          0.0.0.0:*               LISTEN      3917/postgres       
+
+root@ip-172-31-47-130:/home/ubuntu# sudo vi /etc/postgresql/17/main/postgresql.conf
+
+root@ip-172-31-47-130:/home/ubuntu# sudo vi /etc/postgresql/17/main/pg_hba.conf
+
+root@ip-172-31-47-130:/home/ubuntu# sudo systemctl restart postgresql
+
+root@ip-172-31-47-130:/home/ubuntu# sudo ss -plnt | grep 5432
+LISTEN 0      200          0.0.0.0:5432      0.0.0.0:*    users:(("postgres",pid=4718,fd=6))                     
+LISTEN 0      200             [::]:5432         [::]:*    users:(("postgres",pid=4718,fd=7))                     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

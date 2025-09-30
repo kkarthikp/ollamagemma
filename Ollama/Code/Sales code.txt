@@ -1,0 +1,1215 @@
+cat requirements.txt 
+annotated-types==0.7.0
+anyio==4.10.0
+attrs==25.3.0
+backoff==2.2.1
+bcrypt==4.3.0
+blinker==1.9.0
+build==1.3.0
+cachetools==5.5.2
+certifi==2025.8.3
+cffi==1.17.1
+charset-normalizer==3.4.3
+chromadb==1.0.21
+click==8.1.8
+coloredlogs==15.0.1
+distro==1.9.0
+durationpy==0.10
+exceptiongroup==1.3.0
+filelock==3.19.1
+Flask==3.1.2
+flatbuffers==25.2.10
+fsspec==2025.9.0
+google-auth==2.40.3
+googleapis-common-protos==1.70.0
+grpcio==1.74.0
+h11==0.16.0
+hf-xet==1.1.9
+httpcore==1.0.9
+httptools==0.6.4
+httpx==0.28.1
+huggingface-hub==0.34.4
+humanfriendly==10.0
+idna==3.10
+importlib_metadata==8.7.0
+importlib_resources==6.5.2
+itsdangerous==2.2.0
+Jinja2==3.1.6
+joblib==1.5.2
+jsonschema==4.25.1
+jsonschema-specifications==2025.9.1
+kubernetes==33.1.0
+logging==0.4.9.6
+markdown-it-py==3.0.0
+MarkupSafe==3.0.2
+mdurl==0.1.2
+mmh3==5.2.0
+mpmath==1.3.0
+networkx==3.2.1
+numpy==2.0.2
+oauthlib==3.3.1
+ollama==0.5.3
+onnxruntime==1.19.2
+opentelemetry-api==1.37.0
+opentelemetry-exporter-otlp-proto-common==1.37.0
+opentelemetry-exporter-otlp-proto-grpc==1.37.0
+opentelemetry-proto==1.37.0
+opentelemetry-sdk==1.37.0
+opentelemetry-semantic-conventions==0.58b0
+orjson==3.11.3
+overrides==7.7.0
+packaging==25.0
+pandas==2.3.1
+pillow==11.3.0
+pip==25.2
+posthog==5.4.0
+protobuf==6.32.1
+psycopg2-binary==2.9.10
+pyasn1==0.6.1
+pyasn1-modules==0.4.2
+pybase64==1.4.2
+pycparser==2.22
+pydantic==2.11.7
+pydantic_core==2.33.2
+Pygments==2.19.2
+PyPika==0.48.9
+pyproject_hooks==1.2.0
+python-dateutil==2.9.0.post0
+python-dotenv==1.1.0
+pytz==2025.2
+PyYAML==6.0.2
+referencing==0.36.2
+regex==2025.9.1
+requests==2.32.4
+requests-oauthlib==2.0.0
+rich==14.1.0
+rpds-py==0.27.1
+rsa==4.9.1
+safetensors==0.6.2
+scikit-learn==1.6.1
+scipy==1.13.1
+sentence-transformers==5.1.0
+setuptools==56.0.0
+shellingham==1.5.4
+six==1.17.0
+sniffio==1.3.1
+SQLAlchemy==2.0.42
+sympy==1.14.0
+tabulate==0.9.0
+tenacity==9.1.2
+threadpoolctl==3.6.0
+tokenizers==0.22.0
+tomli==2.2.1
+torch==2.8.0
+tqdm==4.67.1
+transformers==4.56.1
+typer==0.17.4
+typing-extensions==4.14.1
+typing-inspection==0.4.1
+tzdata==2025.2
+urllib3==2.5.0
+uvicorn==0.35.0
+uvloop==0.21.0
+watchfiles==1.1.0
+websocket-client==1.8.0
+websockets==15.0.1
+Werkzeug==3.1.3
+zipp==3.23.0
+
+(ollama_env2) admin@MacMiniNode4 salesllm % 
+(ollama_env2) admin@MacMiniNode4 salesllm % 
+(ollama_env2) admin@MacMiniNode4 salesllm % 
+(ollama_env2) admin@MacMiniNode4 salesllm % 
+(ollama_env2) admin@MacMiniNode4 salesllm % 
+(ollama_env2) admin@MacMiniNode4 salesllm % cat index.html 
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modern Chat with Table & Dark/Light Mode</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* Reset and base */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+        Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+      margin: 0;
+      background: #121212;
+      color: #e0e0e0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    header {
+      background: linear-gradient(90deg, #008080, #00bcd4);
+      color: #fff;
+      padding: 20px 30px;
+      font-weight: 700;
+      font-size: 1.5rem;
+      box-shadow: 0 3px 6px rgba(0,188,212,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    
+    #date-container {
+      text-align: center;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 8px 0;
+      background: #004d4d;
+      user-select: none;
+      color: #a0d8d8;
+      border-radius: 0 0 12px 12px;
+      font-variant: small-caps;
+      letter-spacing: 0.05em;
+      user-select: none;
+    }
+
+    #chat-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 32px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: #1e2a2a;
+      border-radius: 0 0 16px 16px;
+      transition: background-color 0.3s ease;
+      scrollbar-width: thin;
+      scrollbar-color: #00bcd4 #122222;
+      position: relative;
+    }
+    #chat-container::-webkit-scrollbar {
+      width: 8px;
+    }
+    #chat-container::-webkit-scrollbar-track {
+      background: #122222;
+      border-radius: 10px;
+    }
+    #chat-container::-webkit-scrollbar-thumb {
+      background-color: #00bcd4;
+      border-radius: 10px;
+    }
+
+    .message {
+      max-width: 65%;
+      padding: 18px 26px;
+      border-radius: 24px;
+      line-height: 1.5;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      font-weight: 500;
+      font-size: 1rem;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeInUp 0.4s forwards ease;
+      position: relative;
+    }
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #009688, #00bcd4);
+      color: white;
+      border-bottom-right-radius: 6px;
+      box-shadow: 0 6px 12px rgba(0,188,212,0.4);
+    }
+    .bot {
+      align-self: flex-start;
+      background: #004d4d;
+      color: #a0d8d8;
+      border-bottom-left-radius: 6px;
+      box-shadow: 0 6px 12px rgba(0,128,128,0.4);
+      font-feature-settings: "liga" on;
+    }
+
+    /* Time on right side inside message, bold */
+    .message .time {
+      position: absolute;
+      right: 16px;
+      bottom: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      opacity: 0.8;
+      user-select: none;
+      font-family: 'Inter', sans-serif;
+      pointer-events: none;
+      color: #d0f0f0;
+    }
+
+    /* Response time below bot message */
+    .bot .response-time {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #6dd3d3;
+      user-select: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .input-area {
+      display: flex;
+      padding: 16px 32px;
+      background: linear-gradient(90deg, #008080, #00bcd4);
+      border-top: 1px solid #00796b;
+      user-select: none;
+    }
+    textarea {
+      flex: 1;
+      padding: 14px 20px;
+      resize: none;
+      border-radius: 28px;
+      border: none;
+      font-size: 1.1em;
+      font-weight: 600;
+      background-color: #004d4d;
+      color: #cceeee;
+      box-shadow: inset 0 0 8px #009688;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+      min-height: 44px;
+      user-select: text;
+    }
+    textarea::placeholder {
+      color: #7fbfbf;
+      font-weight: 400;
+    }
+    textarea:focus {
+      outline: none;
+      background-color: #00796b;
+      box-shadow: 0 0 12px 2px #00bcd4;
+      color: #e0f7f7;
+    }
+
+    button {
+      margin-left: 16px;
+      padding: 0 28px;
+      background: #00bcd4;
+      border: none;
+      color: white;
+      font-weight: 700;
+      border-radius: 28px;
+      cursor: pointer;
+      font-size: 1.15em;
+      box-shadow: 0 6px 15px rgba(0,188,212,0.6);
+      transition: background-color 0.3s ease, transform 0.15s ease;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    button:hover {
+      background: #26c6da;
+      transform: scale(1.06);
+      box-shadow: 0 8px 20px rgba(38,198,218,0.8);
+    }
+    button:active {
+      transform: scale(0.95);
+    }
+
+    /* Table styling inside bot message */
+    .bot table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #b2f0f0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 12px rgba(0, 188, 212, 0.5);
+    }
+    .bot th, .bot td {
+      border: none;
+      padding: 10px 14px;
+      text-align: left;
+      background: #00796b;
+    }
+    .bot th {
+      background-color: #009688;
+      font-weight: 700;
+    }
+    .bot tr:nth-child(even) td {
+      background-color: #00675b;
+    }
+
+    /* Toggle switch with sun/moon icons */
+    .toggle-switch {
+      position: relative;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      width: 56px;
+      height: 30px;
+      background: #bbb;
+      border-radius: 15px;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .slider {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 26px;
+      height: 26px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.3s ease, color 0.3s ease;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 18px;
+      color: #f39c12;
+      user-select: none;
+    }
+    .icon-sun,
+    .icon-moon {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      pointer-events: none;
+      user-select: none;
+    }
+    .icon-sun {
+      left: 6px;
+      color: #f1c40f;
+      opacity: 1;
+      transition: opacity 0.3s ease;
+    }
+    .icon-moon {
+      right: 6px;
+      color: #555;
+      opacity: 0.4;
+      transition: opacity 0.3s ease;
+    }
+    input:checked + .slider {
+      transform: translateX(26px);
+      color: #f1c40f;
+    }
+    input:checked ~ .icon-sun {
+      opacity: 0.4;
+    }
+    input:checked ~ .icon-moon {
+      opacity: 1;
+      color: #f1c40f;
+    }
+
+    /* Light mode styles */
+    body.light {
+      background: #e8f1f2;
+      color: #202c33;
+    }
+    body.light header {
+      background: linear-gradient(90deg, #2196f3, #64b5f6);
+      color: #fff;
+      box-shadow: 0 3px 6px rgba(33, 150, 243, 0.6);
+    }
+    body.light #date-container {
+      background: #bbdefb;
+      color: #0d47a1;
+      font-variant: small-caps;
+    }
+    body.light #chat-container {
+      background: #f9fbfc;
+    }
+    body.light .message.user {
+      background: linear-gradient(135deg, #64b5f6, #42a5f5);
+      color: #fff;
+      border-bottom-right-radius: 6px;
+      box-shadow: 0 6px 12px rgba(66,165,245,0.4);
+    }
+    body.light .message.bot {
+      background: #c9e8f8;
+      color: #16425b;
+      border-bottom-left-radius: 6px;
+      box-shadow: 0 6px 12px rgba(33,150,243,0.3);
+      font-feature-settings: "liga" on;
+    }
+    body.light .input-area {
+      background: linear-gradient(90deg, #2196f3, #64b5f6);
+      border-top: 1px solid #1976d2;
+    }
+    body.light textarea {
+      background-color: #d1e8ff;
+      color: #16425b;
+      box-shadow: inset 0 0 8px #64b5f6;
+    }
+    body.light textarea::placeholder {
+      color: #6a91af;
+    }
+    body.light textarea:focus {
+      background-color: #a6c9ff;
+      box-shadow: 0 0 12px 2px #2196f3;
+      color: #0c2340;
+    }
+    body.light button {
+      background: #42a5f5;
+      color: #fff;
+      box-shadow: 0 6px 15px rgba(66,165,245,0.7);
+    }
+    body.light button:hover {
+      background: #64b5f6;
+    }
+
+    /* Typing animation */
+    #typing-indicator {
+      align-self: flex-start;
+      font-style: italic;
+      color: #a0d8d8;
+      font-weight: 500;
+      font-size: 0.9rem;
+      user-select: none;
+      opacity: 0;
+      animation: fadeIn 0.5s forwards;
+      margin-left: 8px;
+      position: relative;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Dot typing animation */
+    .dot-typing::after {
+      content: '...';
+      animation: blink 1.2s infinite;
+    }
+    @keyframes blink {
+      0%, 20% { opacity: 0; }
+      50% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    Sales Intel
+    <label class="toggle-switch" title="Toggle light/dark mode">
+      <input type="checkbox" id="mode-toggle" aria-label="Toggle light/dark mode" />
+      <span class="slider" aria-hidden="true">☀️</span>
+      <span class="icon-sun" aria-hidden="true">☀️</span>
+      <span class="icon-moon" aria-hidden="true">🌙</span>
+    </label>
+  </header>
+
+  <div id="date-container" aria-live="polite" aria-atomic="true">
+    <!-- Date will appear here -->
+  </div>
+
+  <main id="chat-container" role="log" aria-live="polite" aria-relevant="additions">
+    <!-- Messages go here -->
+  </main>
+
+  <div class="input-area">
+    <textarea
+      id="chat-input"
+      placeholder="Type your message..."
+      rows="1"
+      spellcheck="false"
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="off"
+      aria-label="Type your message here"
+    ></textarea>
+    <button id="send-btn" aria-label="Send message">
+      ➤
+    </button>
+  </div>
+
+  <script>
+    const toggle = document.getElementById("mode-toggle");
+    const body = document.body;
+    const slider = document.querySelector(".slider");
+    const input = document.getElementById("chat-input");
+    const sendBtn = document.getElementById("send-btn");
+    const chatContainer = document.getElementById("chat-container");
+    const dateContainer = document.getElementById("date-container");
+
+    // Format a Date object to "hh:mm AM/PM" string
+    function formatTime(date) {
+      return date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+    }
+
+    // Format date to a readable string e.g. "Monday, August 11, 2025"
+    function formatDate(date) {
+      return date.toLocaleDateString(undefined, {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+    }
+
+    // Load saved mode from localStorage
+    if(localStorage.getItem("mode") === "light") {
+      body.classList.add("light");
+      toggle.checked = true;
+      slider.textContent = "🌙";
+    } else {
+      slider.textContent = "☀️";
+    }
+
+    toggle.addEventListener("change", () => {
+      if(toggle.checked) {
+        body.classList.add("light");
+        slider.textContent = "🌙";
+        localStorage.setItem("mode", "light");
+      } else {
+        body.classList.remove("light");
+        slider.textContent = "☀️";
+        localStorage.setItem("mode", "dark");
+      }
+      input.focus();
+    });
+
+    // Auto-resize textarea height on input
+    input.addEventListener("input", () => {
+      input.style.height = "auto";
+      input.style.height = input.scrollHeight + "px";
+    });
+
+    // Show current date in date container once per day
+    function updateDateDisplay() {
+      const now = new Date();
+      dateContainer.textContent = formatDate(now);
+    }
+    updateDateDisplay();
+
+    // Append message with time aligned right
+    function appendMessage(text, sender, isHtml = false, responseTimeSec = null) {
+      const msg = document.createElement("div");
+      msg.classList.add("message", sender);
+
+      if(isHtml) {
+        msg.innerHTML = text;
+      } else {
+        msg.textContent = text;
+      }
+
+      // Add time span inside message in bold
+      const timeSpan = document.createElement("span");
+      timeSpan.classList.add("time");
+      timeSpan.textContent = formatTime(new Date());
+      msg.appendChild(timeSpan);
+
+      // If bot and responseTimeSec given, add below text
+      if(sender === "bot" && typeof responseTimeSec === "number") {
+        const rtSpan = document.createElement("span");
+        rtSpan.classList.add("response-time");
+        rtSpan.textContent = `Response time: ${responseTimeSec.toFixed(2)}s`;
+        msg.appendChild(rtSpan);
+      }
+
+      chatContainer.appendChild(msg);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    // Typing indicator element
+    let typingIndicator = null;
+    function showTypingIndicator() {
+      typingIndicator = document.createElement("div");
+      typingIndicator.id = "typing-indicator";
+      typingIndicator.textContent = "Generating";
+      typingIndicator.classList.add("dot-typing");
+      chatContainer.appendChild(typingIndicator);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+    function removeTypingIndicator() {
+      if(typingIndicator) {
+        typingIndicator.remove();
+        typingIndicator = null;
+      }
+    }
+
+    // Render HTML table from columns and rows array
+    function renderTable(columns, rows) {
+      let html = '<table><thead><tr>';
+      for (const col of columns) {
+        html += `<th>${col}</th>`;
+      }
+      html += '</tr></thead><tbody>';
+      for (const row of rows) {
+        html += '<tr>';
+        for (const col of columns) {
+          let val = row[col];
+          if(val === null || val === undefined) val = '';
+          html += `<td>${val}</td>`;
+        }
+        html += '</tr>';
+      }
+      html += '</tbody></table>';
+      return html;
+    }
+
+    // Send message to backend, show typing indicator, and display response with timing
+    async function sendMessage() {
+      const message = input.value.trim();
+      if(!message) return;
+
+      appendMessage(message, "user");
+      input.value = "";
+      input.style.height = "auto";
+
+      showTypingIndicator();
+
+      const startTime = performance.now();
+
+      try {
+        const resp = await fetch("/ask", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({question: message})
+        });
+
+        const endTime = performance.now();
+        const responseDuration = (endTime - startTime) / 1000; // seconds
+
+        removeTypingIndicator();
+
+        const data = await resp.json();
+
+        if(resp.ok) {
+          if(data.table && data.columns) {
+            const tableHtml = renderTable(data.columns, data.table);
+            const combinedHtml = tableHtml + `<p style="margin-top:10px;">${data.summary || ""}</p>`;
+            appendMessage(combinedHtml, "bot", true, responseDuration);
+          } else {
+            appendMessage(data.summary || "No response from server.", "bot", false, responseDuration);
+          }
+        } else {
+          appendMessage(`Error: ${data.error}`, "bot", false, responseDuration);
+        }
+      } catch(err) {
+        removeTypingIndicator();
+        appendMessage(`Error connecting to server.`, "bot");
+      }
+    }
+
+    sendBtn.addEventListener("click", sendMessage);
+
+    // Send message on Enter (without Shift)
+    input.addEventListener("keydown", (e) => {
+      if(e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>
+
+(ollama_env2) admin@MacMiniNode4 salesllm % 
+(ollama_env2) admin@MacMiniNode4 salesllm % 
+(ollama_env2) admin@MacMiniNode4 salesllm % 
+(ollama_env2) admin@MacMiniNode4 salesllm % 
+(ollama_env2) admin@MacMiniNode4 salesllm % cat app.py 
+from flask import Flask, request, jsonify, send_from_directory
+import socket
+import time
+from sales import handle_question  # use single entrypoint
+
+DEFAULT_PORT = 5050
+app = Flask(__name__, static_folder=".", static_url_path="")
+
+# Auto-find free port
+def find_free_port(start_port):
+    port = start_port
+    while True:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            if s.connect_ex(("0.0.0.0", port)) != 0:
+                return port
+        port += 1
+
+# Get local IP
+def get_ip():
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        s.connect(("8.8.8.8", 80))
+        ip = s.getsockname()[0]
+    except Exception:
+        ip = "127.0.0.1"
+    finally:
+        s.close()
+    return ip
+
+@app.route("/")
+def serve_index():
+    return send_from_directory(".", "index.html")
+
+@app.route("/ask", methods=["POST"])
+def ask_question():
+    data = request.get_json()
+    question = data.get("question", "").strip()
+    if not question:
+        return jsonify({"error": "No question provided"}), 400
+
+    t0 = time.time()
+    try:
+        # Let sales.py handle everything (parse → SQL → query → summary)
+        result = handle_question(question)
+
+        return jsonify({
+            "columns": result["columns"],
+            "table": result["table"],
+            "summary": result["summary"],
+            "time": result["time"]
+        })
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+if __name__ == "__main__":
+    port = find_free_port(DEFAULT_PORT)
+    ip = get_ip()
+    print(f"✅ Server running on http://{ip}:{port}")
+    app.run(host="0.0.0.0", port=port, debug=False, use_reloader=False)
+
+(ollama_env2) admin@MacMiniNode4 salesllm % 
+(ollama_env2) admin@MacMiniNode4 salesllm % 
+(ollama_env2) admin@MacMiniNode4 salesllm % 
+(ollama_env2) admin@MacMiniNode4 salesllm % 
+(ollama_env2) admin@MacMiniNode4 salesllm % cat sales.py 
+import re
+import time
+import psycopg2
+import pandas as pd
+import ollama
+
+# ---------- CONFIG ----------
+DB_CONFIG = {
+    "dbname": "salesdb",
+    "user": "llmuser",
+    "password": "llmpassword",
+    "host": "localhost",
+    "port": 5432,
+}
+
+# Model used only for summarization (SQL generation is rule-based here)
+MODEL = "gemma3:12b"
+# ----------------------------
+
+# ---------- DB helpers ----------
+def _connect():
+    return psycopg2.connect(**DB_CONFIG)
+
+def fetch_schema(table_name="sales"):
+    """
+    Return list of (table_name, column_name, data_type) for public schema.
+    """
+    conn = _connect()
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT table_name, column_name, data_type
+        FROM information_schema.columns
+        WHERE table_schema = 'public'
+          AND table_name = %s
+    """, (table_name,))
+    rows = cur.fetchall()
+    cur.close()
+    conn.close()
+    return rows
+
+def get_table_columns(table_name="sales"):
+    """
+    Returns list of column names for a table.
+    """
+    schema = fetch_schema(table_name)
+    return [col for _, col, _ in schema]
+
+def get_distinct_values(column, table_name="sales", sample_limit=2000):
+    """
+    Return distinct values from a column (useful to match product/customer names).
+    Limits the number to sample_limit to avoid huge scans.
+    """
+    conn = _connect()
+    cur = conn.cursor()
+    # Use DISTINCT ON to keep it efficient
+    cur.execute(f"""
+        SELECT DISTINCT {column}
+        FROM {table_name}
+        WHERE {column} IS NOT NULL
+        LIMIT %s
+    """, (sample_limit,))
+    rows = [r[0] for r in cur.fetchall()]
+    cur.close()
+    conn.close()
+    # normalize to string
+    return [str(r) for r in rows if r is not None]
+# ----------------------------
+
+
+# ---------- Natural-language -> structured parse ----------
+def _find_numbers(text):
+    m = re.search(r'\b(top|first|1st)\s+(\d+)\b', text)
+    if m:
+        return int(m.group(2))
+    m2 = re.search(r'\b(\d+)\s*(?:rows|row)\b', text)
+    if m2:
+        return int(m2.group(1))
+    return None
+
+def parse_question(question, table="sales"):
+    """
+    Extract structured intent from a plain question.
+    Returns dict with:
+      - entity: 'product'|'customer'|'rows'|'unknown'
+      - metric: 'quantity'|'amount'
+      - intent: 'max'|'min'|'list'|'show'|'aggregate' ...
+      - filters: dict like {'product_name':[...], 'customer_name':[...]}
+      - limit: int or None
+      - raw: original question
+    This parser is intentionally conservative and uses real distinct values from DB.
+    """
+    q = question.strip()
+    ql = q.lower()
+
+    parsed = {
+        "raw": q,
+        "entity": None,
+        "metric": None,
+        "intent": None,
+        "filters": {},
+        "limit": None,
+        "show_rows": False,
+        "date_range": None,  # (from,to) if we later add parsing
+    }
+
+    # detect show/print first N rows
+    if re.search(r'\b(print|show|display|give me)\b', ql) and re.search(r'\b(row|rows|lines)\b', ql):
+        parsed["show_rows"] = True
+    n = _find_numbers(ql)
+    if n:
+        parsed["limit"] = n
+
+    # metric detection
+    if any(w in ql for w in ["amount", "revenue", "total amount", "money", "spent"]):
+        parsed["metric"] = "amount"
+    elif any(w in ql for w in ["quantity", "qty", "sold", "bought", "how many", "number of"]):
+        parsed["metric"] = "quantity"
+
+    # intent detection
+    if any(w in ql for w in ["most and least", "most and least sold", "most & least"]):
+        parsed["intent"] = "both"
+    elif any(w in ql for w in ["most", "maximum", "max", "highest", "top"]):
+        parsed["intent"] = "max"
+    elif any(w in ql for w in ["least", "minimum", "min", "lowest", "bottom"]):
+        parsed["intent"] = "min"
+    elif any(w in ql for w in ["list", "show", "display", "top"]):
+        parsed["intent"] = "list"
+
+    # entity heuristics
+    if "product" in ql or re.search(r'\bwhich\b.*\bproduct\b', ql) or re.search(r'\bmost sold\b', ql) or re.search(r'\bleast sold\b', ql):
+        parsed["entity"] = "product"
+    if "customer" in ql or re.search(r'\bwhich\b.*\bcustomer\b', ql) or re.search(r'\bwho\b.*\bbought\b', ql) or re.search(r'\bwhich customer\b', ql):
+        parsed["entity"] = "customer"
+    # If neither explicitly mentioned, infer from context
+    if parsed["entity"] is None:
+        if "bought" in ql or "who" in ql or "customer" in ql:
+            parsed["entity"] = "customer"
+        else:
+            # default to product aggregation if ambiguous
+            parsed["entity"] = "product"
+
+    # detect explicit "print 1st 5 rows" or "first 5 rows" -> show rows
+    if re.search(r'\b(print|show)\b.*\b(first|1st)\b', ql) or re.search(r'\bprint\b.*\brows\b', ql):
+        parsed["show_rows"] = True
+        if parsed["limit"] is None:
+            parsed["limit"] = 5
+
+    # extract explicit top N e.g. "top 5 customers"
+    mtop = re.search(r'\btop\s+(\d+)\b', ql)
+    if mtop:
+        parsed["limit"] = int(mtop.group(1))
+        parsed["intent"] = "list"
+
+    # Build filters by trying to match actual DB distinct values (product_name, customer_name)
+    # This prevents hallucinated filters — we only use values that exist in DB.
+    parsed["filters"] = {}
+    # get distinct product and customer names from DB
+    try:
+        products = get_distinct_values("product_name", table_name=table)
+        customers = get_distinct_values("customer_name", table_name=table)
+    except Exception:
+        products, customers = [], []
+
+    found_products = []
+    for p in products:
+        if p and p.lower() in ql:
+            found_products.append(p)
+    if found_products:
+        parsed["filters"]["product_name"] = found_products
+
+    found_customers = []
+    for c in customers:
+        if c and c.lower() in ql:
+            found_customers.append(c)
+    if found_customers:
+        parsed["filters"]["customer_name"] = found_customers
+
+    # If user names a product but asked "which customer", force entity=customer
+    if "product_name" in parsed["filters"] and parsed["entity"] is None:
+        parsed["entity"] = "customer"
+
+    # final sane defaults
+    if parsed["metric"] is None:
+        # default metric heuristic: "sold/bought" -> quantity; otherwise amount if 'amount' present earlier
+        parsed["metric"] = "quantity" if any(w in ql for w in ["sold", "bought", "how many", "quantity", "qty"]) else "amount"
+
+    # If the user asks a direct single-answer question (which/ who / who bought maximum),
+    # default limit = 1 for 'which' or 'who' + intent=max/min
+    if parsed.get("limit") is None and parsed["intent"] in ("max", "min"):
+        if re.search(r'\b(which|who|what)\b', ql):
+            parsed["limit"] = 1
+
+    return parsed
+# ----------------------------
+
+
+# ---------- SQL builder (safe, param-bound) ----------
+def _build_in_clause(column, values, params):
+    """
+    Build SQL IN clause placeholders and extend params.
+    Returns (clause_string, params_list)
+    """
+    placeholders = []
+    for v in values:
+        placeholders.append("%s")
+        params.append(v)
+    clause = f"{column} IN ({', '.join(placeholders)})"
+    return clause
+
+def build_sql_from_parsed(parsed, table="sales"):
+    """
+    Build SQL + params from parsed structure.
+    Returns (sql, params, meta) where meta contains info like 'postprocess' flags.
+    """
+    params = []
+    metric = parsed["metric"]  # 'quantity' or 'amount'
+    entity = parsed["entity"]
+    intent = parsed["intent"]
+    filters = parsed.get("filters", {})
+    limit = parsed.get("limit", None)
+    show_rows = parsed.get("show_rows", False)
+
+    # If user asked to show raw rows
+    if show_rows:
+        # choose order column: prefer sale_date then id if exists
+        cols = get_table_columns(table)
+        order_col = "id" if "id" in cols else ( "sale_date" if "sale_date" in cols else None)
+        sql = f"SELECT * FROM {table}"
+        where_clauses = []
+        if "product_name" in filters:
+            clause = _build_in_clause("product_name", filters["product_name"], params)
+            where_clauses.append(clause)
+        if "customer_name" in filters:
+            clause = _build_in_clause("customer_name", filters["customer_name"], params)
+            where_clauses.append(clause)
+        if where_clauses:
+            sql += " WHERE " + " AND ".join(where_clauses)
+        if order_col:
+            sql += f" ORDER BY {order_col} ASC"
+        if limit:
+            sql += f" LIMIT %s"
+            params.append(limit)
+        return sql, params, {"type": "rows"}
+
+    # Aggregation: either by product_name or customer_name
+    # We'll always return at least: total_quantity, total_amount
+    if entity == "product":
+        select_clause = (
+            "product_name,\n"
+            "       SUM(quantity) AS total_quantity,\n"
+            "       SUM(quantity * COALESCE(unit_price, 0)) AS total_amount"
+        )
+        group_by = "product_name"
+        order_metric = "total_quantity" if metric == "quantity" else "total_amount"
+        base_sql = f"SELECT {select_clause} FROM {table}"
+        where_clauses = []
+        # if customer filter present, restrict
+        if "customer_name" in filters:
+            clause = _build_in_clause("customer_name", filters["customer_name"], params)
+            where_clauses.append(clause)
+        if where_clauses:
+            base_sql += " WHERE " + " AND ".join(where_clauses)
+        base_sql += f"\nGROUP BY {group_by}\nORDER BY {order_metric} {'DESC' if intent != 'min' else 'ASC'}"
+        # don't force LIMIT here unless user requested
+        if limit:
+            base_sql += f"\nLIMIT %s"
+            params.append(limit)
+        return base_sql + ";", params, {"type": "agg", "order_metric": order_metric}
+
+    elif entity == "customer":
+        select_clause = (
+            "customer_name,\n"
+            "       SUM(quantity) AS total_quantity,\n"
+            "       SUM(quantity * COALESCE(unit_price, 0)) AS total_amount"
+        )
+        group_by = "customer_name"
+        order_metric = "total_quantity" if metric == "quantity" else "total_amount"
+        base_sql = f"SELECT {select_clause} FROM {table}"
+        where_clauses = []
+        # if product filter present, restrict (dynamic)
+        if "product_name" in filters:
+            clause = _build_in_clause("product_name", filters["product_name"], params)
+            where_clauses.append(clause)
+        if where_clauses:
+            base_sql += " WHERE " + " AND ".join(where_clauses)
+        base_sql += f"\nGROUP BY {group_by}\nORDER BY {order_metric} {'DESC' if intent != 'min' else 'ASC'}"
+        if limit:
+            base_sql += f"\nLIMIT %s"
+            params.append(limit)
+        return base_sql + ";", params, {"type": "agg", "order_metric": order_metric}
+
+    # fallback: aggregated by product
+    return build_sql_from_parsed({**parsed, "entity": "product"}, table=table)
+# ----------------------------
+
+
+# ---------- run query ----------
+def run_query(sql, params=None):
+    """
+    Execute SQL safely and return pandas DataFrame.
+    """
+    params = params or []
+    conn = _connect()
+    cur = conn.cursor()
+    try:
+        cur.execute(sql, params)
+        if cur.description:
+            cols = [d[0] for d in cur.description]
+            rows = cur.fetchall()
+            df = pd.DataFrame(rows, columns=cols)
+        else:
+            df = pd.DataFrame()
+    except Exception as e:
+        cur.close()
+        conn.close()
+        raise RuntimeError(f"❌ SQL Error: {e}")
+    cur.close()
+    conn.close()
+    return df
+# ----------------------------
+
+
+# ---------- summarization (LLM) ----------
+def summarize_results(df, question, min_words=200, max_words=250):
+    """
+    Summarize the DataFrame using the model. Instruct model to use only table data.
+    """
+    # if empty
+    if df.empty:
+        return "No results found for that query."
+
+    # Use a compact textual table for the LLM
+    table_text = df.head(200).to_string(index=False)  # limit to first 200 rows for prompt size
+
+    prompt = (
+        "You are a strict data analyst. Based ONLY on the table data provided below, "
+        f"summarize the findings in {min_words} to {max_words} words. "
+        "Do NOT invent facts, do NOT reference SQL or database internals, do NOT hallucinate. "
+        "Include specific numbers, top/bottom items if present, and short actionable insight.\n\n"
+        f"User Question:\n{question}\n\n"
+        f"Table Data:\n{table_text}\n\nSummary:"
+    )
+
+    # Ask the model for the summary
+    response = ollama.chat(model=MODEL, messages=[{"role": "user", "content": prompt}])
+    summary = response["message"]["content"].strip()
+
+    # If model returns less/more words than asked, just return what it produced (we asked strongly).
+    return summary
+# ----------------------------
+
+
+# ---------- top-level handler ----------
+def handle_question(question, table="sales"):
+    """
+    Main entry point: parse question -> build SQL -> run -> summarize -> return structured response
+    Returns dict with: columns, table (list of rows), summary, time
+    """
+    t0 = time.time()
+    # parse
+    parsed = parse_question(question, table=table)
+
+    # build SQL
+    sql, params, meta = build_sql_from_parsed(parsed, table=table)
+
+    # execute
+    df = run_query(sql, params)
+
+    # If user asked "most and least" or both, compute extremes from aggregated df in Python.
+    # (This avoids UNION and similar SQL constructs that caused earlier errors.)
+    if parsed["intent"] == "both" and not parsed["show_rows"]:
+        # aggregated df expected
+        if not df.empty and ("total_quantity" in df.columns or "total_amount" in df.columns):
+            metric_col = "total_quantity" if parsed["metric"] == "quantity" else "total_amount"
+            # most
+            most = df.loc[df[metric_col].idxmax()].to_frame().T
+            least = df.loc[df[metric_col].idxmin()].to_frame().T
+            # concatenate as output order: most then least
+            out_df = pd.concat([most, least], ignore_index=True)
+            # clear internal ranks if present
+            for c in ["rank_desc", "rank_asc"]:
+                if c in out_df.columns:
+                    out_df = out_df.drop(columns=[c])
+            final_df = out_df
+        else:
+            final_df = df
+    else:
+        # normal: drop any rank columns from UI
+        final_df = df.copy()
+        for c in ["rank_desc", "rank_asc"]:
+            if c in final_df.columns:
+                final_df = final_df.drop(columns=[c])
+
+    # summarize
+    try:
+        summary = summarize_results(final_df, question)
+    except Exception as e:
+        summary = f"(summary failed) {e}"
+
+    elapsed = round(time.time() - t0, 3)
+
+    return {
+        "columns": list(final_df.columns),
+        "table": final_df.to_dict(orient="records"),
+        "summary": summary,
+        "time": elapsed,
+        # include these for debugging (not meant for UI). Keep commented or removed if you don't want SQL visible:
+        # "sql_debug": {"sql": sql, "params": params, "parsed": parsed}
+    }
+# ----------------------------
+

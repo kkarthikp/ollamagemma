@@ -1,0 +1,295 @@
+(ollama_env) root@ip-172-31-45-135:/home/ubuntu# pip3 install tabulate
+
+(ollama_env) root@ip-172-31-45-135:/home/ubuntu# rm -f awsbill.py 
+(ollama_env) root@ip-172-31-45-135:/home/ubuntu# vi awsbill.py
+
+(ollama_env) root@ip-172-31-45-135:/home/ubuntu# python3 awsbill.py 
+❓ Enter your billing question:
+> List all the services along with the cost in table for year 2025 Apr May Jun months in separate column and also give total as 4th column in descending order?
+
+📦 Fetching schema...
+
+🧠 Generating SQL using Gemma3:12b...
+
+📄 SQL Generated:
+SELECT
+    line_item_product_code AS service,
+    SUM(CASE WHEN EXTRACT(MONTH FROM aws_billing.bill_billing_period_start_date) = 4 THEN aws_billing.line_item_unblended_cost ELSE 0 END) AS apr_2025,
+    SUM(CASE WHEN EXTRACT(MONTH FROM aws_billing.bill_billing_period_start_date) = 5 THEN aws_billing.line_item_unblended_cost ELSE 0 END) AS may_2025,
+    SUM(CASE WHEN EXTRACT(MONTH FROM aws_billing.bill_billing_period_start_date) = 6 THEN aws_billing.line_item_unblended_cost ELSE 0 END) AS jun_2025,
+    SUM(aws_billing.line_item_unblended_cost) AS total_cost
+FROM
+    aws_billing
+WHERE
+    EXTRACT(YEAR FROM aws_billing.bill_billing_period_start_date) = 2025
+GROUP BY
+    line_item_product_code
+ORDER BY
+    total_cost DESC;
+
+🔄 Running query on database...
+
+📊 Query Output:
+
++-----------------------+------------+------------+------------+--------------+
+| service               |   apr_2025 |   may_2025 |   jun_2025 |   total_cost |
++=======================+============+============+============+==============+
+| AmazonEC2             |   398.05   |   408.273  |   467.829  |    1274.15   |
++-----------------------+------------+------------+------------+--------------+
+| AmazonQuickSight      |     0      |     0      |    91.2699 |      91.2699 |
++-----------------------+------------+------------+------------+--------------+
+| AmazonVPC             |    21.4998 |    22.24   |    21.0185 |      64.7583 |
++-----------------------+------------+------------+------------+--------------+
+| AmazonGuardDuty       |    16.1225 |    14.5669 |    22.6703 |      53.3597 |
++-----------------------+------------+------------+------------+--------------+
+| AmazonInspectorV2     |     5.5742 |     5.7224 |     9.7242 |      21.0208 |
++-----------------------+------------+------------+------------+--------------+
+| AmazonCloudWatch      |     6.2768 |     7.0332 |     7.1797 |      20.4897 |
++-----------------------+------------+------------+------------+--------------+
+| AmazonMacie           |     2.9791 |     4.2258 |     4.8007 |      12.0056 |
++-----------------------+------------+------------+------------+--------------+
+| AmazonS3              |     3.6099 |     3.7672 |     4.1906 |      11.5677 |
++-----------------------+------------+------------+------------+--------------+
+| awskms                |     2.3586 |     2.3494 |     2.3697 |       7.0777 |
++-----------------------+------------+------------+------------+--------------+
+| AWSCloudTrail         |     1.1199 |     1.1274 |     3.8011 |       6.0484 |
++-----------------------+------------+------------+------------+--------------+
+| AWSGlue               |     0      |     1.1099 |     1.451  |       2.5609 |
++-----------------------+------------+------------+------------+--------------+
+| AWSDataTransfer       |     0.49   |     0.43   |     0.58   |       1.5    |
++-----------------------+------------+------------+------------+--------------+
+| AmazonGlacier         |     0.432  |     0.432  |     0.432  |       1.296  |
++-----------------------+------------+------------+------------+--------------+
+| AmazonRDS             |     0.304  |     0.3066 |     0.304  |       0.9146 |
++-----------------------+------------+------------+------------+--------------+
+| AWSSecurityHub        |     0.1587 |     0.3718 |     0.21   |       0.7405 |
++-----------------------+------------+------------+------------+--------------+
+| AWSCostExplorer       |     0.05   |     0      |     0      |       0.05   |
++-----------------------+------------+------------+------------+--------------+
+| AWSLambda             |     0.0001 |     0.0395 |     0.0008 |       0.0404 |
++-----------------------+------------+------------+------------+--------------+
+| AmazonAthena          |     0      |     0.0119 |     0.0114 |       0.0233 |
++-----------------------+------------+------------+------------+--------------+
+| AWSQueueService       |     0      |     0      |     0.0001 |       0.0001 |
++-----------------------+------------+------------+------------+--------------+
+| AmazonECRPublic       |     0      |     0      |     0      |       0      |
++-----------------------+------------+------------+------------+--------------+
+| AWSSecretsManager     |     0      |     0      |     0      |       0      |
++-----------------------+------------+------------+------------+--------------+
+| AWSCloudFormation     |     0      |     0      |     0      |       0      |
++-----------------------+------------+------------+------------+--------------+
+| AmazonLocationService |     0      |     0      |     0      |       0      |
++-----------------------+------------+------------+------------+--------------+
+| AmazonSNS             |     0      |     0      |     0      |       0      |
++-----------------------+------------+------------+------------+--------------+
+| AmazonStates          |     0      |     0      |     0      |       0      |
++-----------------------+------------+------------+------------+--------------+
+
+📝 Generating summary...
+
+🕒 Summary generated in 13.39 seconds.
+
+Here's a summary of the service costs for April, May, and June 2025, presented in descending order of total cost:
+
+AmazonEC2 incurred the highest costs, totaling 1274.1520, with monthly expenses ranging from 398.05 in April to 467.83 in June. AmazonQuickSight saw negligible costs in April and May, but jumped to 91.27 in June, contributing to a total of 91.27. AmazonVPC costs were consistently low, around 21-22 per month, summing to 64.76 overall.
+
+Other services with notable costs include AmazonGuardDuty (53.36 total), AmazonInspectorV2 (21.02 total), and AmazonCloudWatch (20.49 total). Services such as AmazonMacie, AmazonS3, awskms, AWSCloudTrail, and AWSGlue also incurred costs, ranging from roughly 7 to 12 overall.
+
+Several services, including AWSDataTransfer, AmazonGlacier, AmazonRDS, and AWSSecurityHub, maintained minimal monthly costs, each below 1.  A significant number of services – such as AWSCostExplorer, AWSLambda, AmazonAthena, AWSQueueService, AmazonECRPublic, AWSSecretsManager, AWSCloudFormation, AmazonLocationService, AmazonSNS, and AmazonStates – had zero costs for all three months.
+(ollama_env) root@ip-172-31-45-135:/home/ubuntu# 
+(ollama_env) root@ip-172-31-45-135:/home/ubuntu# 
+(ollama_env) root@ip-172-31-45-135:/home/ubuntu# python3 awsbill.py 
+❓ Enter your billing question:
+> list all the dates when ec2 cost was spiked?
+
+📦 Fetching schema...
+
+🧠 Generating SQL using Gemma3:12b...
+
+📄 SQL Generated:
+SELECT DISTINCT DATE(bill_billing_period_start_date)
+FROM aws_billing
+WHERE line_item_product_code = 'AmazonEC2'
+AND aws_billing.line_item_unblended_cost > (
+    SELECT PERCENTILE_CONT(0.99) WITHIN GROUP (ORDER BY line_item_unblended_cost)
+    FROM aws_billing
+    WHERE line_item_product_code = 'AmazonEC2'
+);
+
+🔄 Running query on database...
+
+📊 Query Output:
+
++------------+
+| date       |
++============+
+| 2025-06-01 |
++------------+
+| 2025-05-01 |
++------------+
+| 2025-04-01 |
++------------+
+
+📝 Generating summary...
+
+🕒 Summary generated in 7.31 seconds.
+
+Here's a summary of the EC2 cost spikes based solely on the provided data:
+
+The data indicates significant spikes in EC2 costs occurred on three specific dates: June 1st, 2025, May 1st, 2025, and April 1st, 2025.  This represents a consistent monthly increase in expenditure. 
+
+The sequence of dates suggests a recurring pattern.  Without additional data points, it's impossible to determine the exact nature of these spikes – whether they are part of a longer-term trend, isolated incidents, or a scheduled occurrence. However, the fact they consistently appear on the 1st of each month is notable. 
+
+Further investigation would be required to understand the factors contributing to these increases.  Possible explanations could range from increased resource utilization, changes in pricing models, or specific event-driven workloads occurring each month.  Analyzing related metrics alongside these dates, such as instance hours used or network traffic, would be beneficial in identifying the root cause of these cost spikes.
+
+(ollama_env) root@ip-172-31-45-135:/home/ubuntu# python3 awsbill.py 
+❓ Enter your billing question:
+> given data is for which aws account?
+
+📦 Fetching schema...
+
+🧠 Generating SQL using Gemma3:12b...
+
+📄 SQL Generated:
+SELECT DISTINCT line_item_usage_account_id FROM aws_billing
+
+🔄 Running query on database...
+
+📊 Query Output:
+
++------------------------------+
+|   line_item_usage_account_id |
++==============================+
+|                  8.85068e+11 |
++------------------------------+
+|                  8.85068e+11 |
++------------------------------+
+
+📝 Generating summary...
+
+🕒 Summary generated in 5.07 seconds.
+
+The provided data indicates resource usage originating from a single Amazon Web Services (AWS) account. The account identifier, consistently appearing as "885067822627", definitively establishes this as the sole account represented. The second value, "8.85068E+11," appears to be a representation of the same account identifier expressed in scientific notation. This confirms the identification and eliminates any ambiguity.
+
+The dataset focuses exclusively on activity from this specific account, suggesting a focused analysis of its resource consumption or billing details. It’s impossible to determine *which* specific AWS account this represents based solely on the ID; it's simply identified as account number 885067822627. Further external context would be required to determine the owner or purpose of this account. The uniformity in the identifier points to a singular, consolidated view of usage data. No other account identifiers are present, reinforcing this focused observation.
+  
+(ollama_env) root@ip-172-31-45-135:/home/ubuntu# cd .ssh/
+(ollama_env) root@ip-172-31-45-135:/home/ubuntu/.ssh# ls
+authorized_keys
+(ollama_env) root@ip-172-31-45-135:/home/ubuntu/.ssh# cat authorized_keys 
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCHpTXOG2ZfBCypLmiVYw1xAqFa2hmjvqje1ACziwHjxNJb4yLg7rzHoVLEjQCBxOrtWTuss2qvLRnKUMExcKQLLupGZr4V6kLfsjgwgjAJrRBX+syT2NVXPSc7AQJRMSuiiNXC5G5nbLXbIgewojQbOAtbi1f9UYT/R+KlU966RmczzBXZ2P8x6BtjGXGFZoCO2/UAFcr1AiKxSHNQ92sgVZnKVu00W1/Wn/WirIu1JR6UW4YbVvFGnPnsv5+C7bqEFEdq6uKb9/4wgB7obRwEVe4IfMzEbM9dW0gRZn77wKskkmdpWQCrRdoDP3XYpeWfGZUsH+5G3gi3GNJjR+DJ Virginiakey
+
+
+
+
+
+
+==========================Graphics cuda driver final python code==============================
+
+
+
+import psycopg2
+import pandas as pd
+import ollama
+import time
+from tabulate import tabulate
+
+DB_CONFIG = {
+    "dbname": "my_db",
+    "user": "postgres",
+    "password": "postgres",
+    "host": "localhost",
+    "port": 5432,
+}
+
+MODEL = "gemma3:12b"
+
+def fetch_schema():
+    conn = psycopg2.connect(**DB_CONFIG)
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT table_name, column_name, data_type
+        FROM information_schema.columns
+        WHERE table_schema = 'public'
+    """)
+    schema = cur.fetchall()
+    cur.close()
+    conn.close()
+    return schema
+
+def clean_sql_output(response):
+    lines = response.splitlines()
+    cleaned_lines = [line for line in lines if not line.strip().lower().startswith("sql")]
+    return "\n".join(cleaned_lines).strip("`").strip()
+
+def generate_sql(question, schema):
+    schema_text = "\n".join([f"{t}.{c} ({d})" for t, c, d in schema])
+    prompt = (
+        f"You are an expert data analyst. Based only on the schema below, write an accurate SQL query "
+        f"to answer the question. Do not assume any years or hardcode values. If user requests separate month columns, "
+        f"build them dynamically. Do not include any markdown formatting like ``` or sql prefix.\n\n"
+        f"Schema:\n{schema_text}\n\n"
+        f"User Question:\n{question}\n\nSQL Query:"
+    )
+    response = ollama.chat(model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return clean_sql_output(response["message"]["content"])
+
+def run_query(sql):
+    conn = psycopg2.connect(**DB_CONFIG)
+    cur = conn.cursor()
+    try:
+        cur.execute(sql)
+        columns = [desc[0] for desc in cur.description]
+        rows = cur.fetchall()
+    except Exception as e:
+        cur.close()
+        conn.close()
+        raise RuntimeError(f"❌ SQL Error: {e}")
+    cur.close()
+    conn.close()
+    return pd.DataFrame(rows, columns=columns)
+
+def summarize_results(df, question):
+    data_summary = df.to_string(index=False)
+    prompt = (
+        f"You are a helpful analyst. Based only on the table data below, summarize the findings in 200 to 250 words. "
+        f"Include specific numbers and trends. Do not mention SQL, database, or internal column names.\n\n"
+        f"User Question:\n{question}\n\n"
+        f"Table Data:\n{data_summary}\n\nSummary:"
+    )
+    response = ollama.chat(model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return response["message"]["content"].strip()
+
+def main():
+    print("❓ Enter your billing question:")
+    question = input("> ").strip()
+
+    print("\n📦 Fetching schema...")
+    schema = fetch_schema()
+
+    print("\n🧠 Generating SQL using Gemma3:12b...")
+    t0 = time.time()
+    try:
+        sql = generate_sql(question, schema)
+        print(f"\n📄 SQL Generated:\n{sql}\n")
+    except Exception as e:
+        print(f"❌ Failed to generate SQL: {e}")
+        return
+
+    print("🔄 Running query on database...")
+    try:
+        df = run_query(sql)
+    except Exception as e:
+        print(e)
+        return
+
+    print("\n📊 Query Output:\n")
+    print(tabulate(df, headers='keys', tablefmt='grid', showindex=False))
+
+    print("\n📝 Generating summary...")
+    summary = summarize_results(df, question)
+    print(f"\n🕒 Summary generated in {round(time.time() - t0, 2)} seconds.\n")
+    print(summary)
+
+if __name__ == "__main__":
+    main()

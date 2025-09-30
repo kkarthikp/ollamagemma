@@ -1,0 +1,2632 @@
+Last login: Fri Aug  8 09:05:49 on console
+karthikpillaim1@Karthiks-MacBook-Air ~ % ssh admin@172.31.2.42
+The authenticity of host '172.31.2.42 (172.31.2.42)' can't be established.
+ED25519 key fingerprint is SHA256:kXkJKilsyQ9GSG7XZLp7w8FHTnOwRRUopH43C85qKt4.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '172.31.2.42' (ED25519) to the list of known hosts.
+(admin@172.31.2.42) Password:
+Last login: Wed Aug  6 16:44:47 2025
+
+admin@MacMiniNode4 ~ % brew install ollama
+
+admin@MacMiniNode4 ~ % tail -n 50 /tmp/ollama.log
+
+admin@MacMiniNode4 ~ % curl http://localhost:11434
+
+Ollama is running%                                                                                                                admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % ollama list
+NAME    ID    SIZE    MODIFIED 
+admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % ollama run gemma3:12b
+
+admin@MacMiniNode4 ~ % ps aux | grep ollama
+admin            19297   0.4  0.0 410724368   1440 s015  S+    4:14PM   0:00.01 grep ollama
+admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % brew services start ollama
+
+admin@MacMiniNode4 ~ % ps aux | grep ollama
+admin            19773   0.3  0.0 410724368   1440 s015  S+    4:15PM   0:00.01 grep ollama
+admin@MacMiniNode4 ~ % OLLAMA_HOST=0.0.0.0:11434 ollama serve > /tmp/ollama.log 2>&1 &
+[1] 19882
+
+admin@MacMiniNode4 ~ % ps aux | grep ollama                                           
+admin            19904   0.0  0.0 410724368   1440 s015  S+    4:16PM   0:00.00 grep ollama
+admin            19882   0.0  0.0 412039088  31088 s015  SN    4:16PM   0:00.14 ollama serve
+admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % ollama list                                                    
+NAME    ID    SIZE    MODIFIED 
+admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % ollama run gemma3:12b                                          
+pulling manifest 
+pulling e8ad13eff07a: 100% ▕████████████████████████████████████████████████████████████████████▏ 8.1 GB                         
+pulling e0a42594d802: 100% ▕████████████████████████████████████████████████████████████████████▏  358 B                         
+pulling dd084c7d92a3: 100% ▕████████████████████████████████████████████████████████████████████▏ 8.4 KB                         
+pulling 3116c5225075: 100% ▕████████████████████████████████████████████████████████████████████▏   77 B                         
+pulling 6819964c2bcf: 100% ▕████████████████████████████████████████████████████████████████████▏  490 B                         
+verifying sha256 digest 
+writing manifest 
+success 
+>>> zsh: suspended (signal)  ollama run gemma3:12b
+admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % ollama list          
+NAME          ID              SIZE      MODIFIED       
+gemma3:12b    f4031aab637d    8.1 GB    18 seconds ago    
+
+admin@MacMiniNode4 ~ % ollama ps
+NAME          ID              SIZE     PROCESSOR    CONTEXT    UNTIL              
+gemma3:12b    f4031aab637d    11 GB    100% GPU     4096       4 minutes from now    
+
+admin@MacMiniNode4 ~ % brew install postgresql
+
+admin@MacMiniNode4 ~ % brew services start postgresql
+
+admin@MacMiniNode4 ~ % ps aux | grep postgres        
+
+admin@MacMiniNode4 ~ % psql -d postgres
+
+admin@MacMiniNode4 ~ % /opt/homebrew/opt/postgresql@14/bin/pg_ctl -D /opt/homebrew/var/postgresql -l /tmp/pg.log start
+
+waiting for server to start.... done
+server started
+admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % pg_isready
+
+/tmp:5432 - accepting connections
+admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % 
+admin@MacMiniNode4 ~ % psql -U admin -d postgres
+
+
+postgres=# SELECT table_name, column_name, data_type
+FROM information_schema.columns
+WHERE table_name = 'aws_billing';
+
+ table_name  |          column_name           |        data_type         
+-------------+--------------------------------+--------------------------
+ aws_billing | bill_billing_period_start_date | timestamp with time zone
+ aws_billing | line_item_unblended_cost       | numeric
+ aws_billing | identity_time_interval         | text
+ aws_billing | line_item_product_code         | text
+ aws_billing | line_item_usage_account_id     | text
+(5 rows)
+
+
+
+
+
+
+
+karthikpillaim1@Karthiks-MacBook-Air ~ % ssh admin@172.31.2.42
+(admin@172.31.2.42) Password:
+Last login: Fri Aug  8 17:09:05 2025 from 172.31.1.94
+
+admin@MacMiniNode4 ~ % OLLAMA_HOST=0.0.0.0:11434 ollama serve > /tmp/ollama.log 2>&1 &
+[1] 55786
+
+admin@MacMiniNode4 ~ % ollama list                                                    
+NAME          ID              SIZE      MODIFIED   
+gemma3:12b    f4031aab637d    8.1 GB    2 days ago    
+
+admin@MacMiniNode4 ~ % brew install postgresql@14
+
+admin@MacMiniNode4 ~ % /opt/homebrew/opt/postgresql@14/bin/pg_ctl -D /opt/homebrew/var/postgresql@14 -l logfile start
+
+waiting for server to start.... done
+server started
+
+admin@MacMiniNode4 ~ % brew services start postgresql@14
+
+admin@MacMiniNode4 ~ % createuser -s llmuser
+
+admin@MacMiniNode4 ~ % psql -c "ALTER USER llmuser WITH PASSWORD 'llmpassword';"
+ 
+admin@MacMiniNode4 ~ % psql postgres
+psql (14.18 (Homebrew))
+
+postgres=# 
+
+postgres=# CREATE ROLE llmuser WITH LOGIN PASSWORD 'llmpassword';
+CREATE ROLE
+ 
+postgres=# ALTER ROLE llmuser WITH SUPERUSER;
+ALTER ROLE
+
+postgres=# CREATE DATABASE llmdb OWNER llmuser;
+CREATE DATABASE
+
+postgres=# \q
+
+admin@MacMiniNode4 ~ % psql -U llmuser -d llmdb
+
+psql (14.18 (Homebrew))
+Type "help" for help.
+
+
+llmdb=# CREATE TABLE aws_billing (
+    bill_billing_period_start_date TIMESTAMPTZ,
+    identity_time_interval         TEXT,
+    line_item_product_code         TEXT,
+    line_item_unblended_cost       NUMERIC(12, 4),
+    line_item_usage_account_id     TEXT  
+);
+CREATE TABLE
+
+
+llmdb=# CREATE TABLE aws_billing (
+    id SERIAL PRIMARY KEY,  -- optional unique row identifier
+    identity_time_interval DATE NOT NULL,
+    line_item_product_code VARCHAR(100) NOT NULL,
+    line_item_unblended_cost NUMERIC(12, 4) NOT NULL,
+    line_item_usage_account_id VARCHAR(20) NOT NULL,
+    product_region_code VARCHAR(50)  -- can be NULL if missing
+);
+CREATE TABLE
+
+
+
+llmdb-# insert large data directly to db using quesry 
+\copy aws_billing (                                                          
+    bill_billing_period_start_date,
+    identity_time_interval,
+    line_item_product_code,
+    line_item_unblended_cost,
+    line_item_usage_account_id
+) FROM '/Users/admin/Downloads/llm/aprfp.csv' DELIMITER ',' CSV HEADER;
+COPY 22294
+
+llmdb-# insert large data directly to db using quesry 
+\copy aws_billing (                                                          
+    bill_billing_period_start_date,
+    identity_time_interval,
+    line_item_product_code,
+    line_item_unblended_cost,
+    line_item_usage_account_id
+) FROM '/Users/admin/Downloads/llm/mayfp.csv' DELIMITER ',' CSV HEADER;
+COPY 26877
+
+llmdb-# insert large data directly to db using quesry 
+\copy aws_billing (                                                          
+    bill_billing_period_start_date,
+    identity_time_interval,
+    line_item_product_code,
+    line_item_unblended_cost,
+    line_item_usage_account_id
+) FROM '/Users/admin/Downloads/llm/junfp.csv' DELIMITER ',' CSV HEADER;
+COPY 24040
+
+
+llmdb=# select count (*) from aws_billing;
+ count 
+-------
+ 73211
+(1 row)
+
+llmdb=# \q
+
+
+pip install -r /Users/admin/venvs/salesllm/requirements.txt
+
+admin@MacMiniNode4 ~ % python3 -m venv ollama_env
+admin@MacMiniNode4 llm % source ollama_env/bin/activate
+/Users/admin/Downloads/llm
+
+
+admin@MacMiniNode4 llm % python3 -m venv ollama_env2
+admin@MacMiniNode4 llm % source ollama_env2/bin/activate
+nohup ~/venvs/ollama_env2/bin/python3 app.py > /tmp/flask.log 2>&1 &		<--run in bg
+or
+nohup python3 app.py > /tmp/flask.log 2>&1 &
+/Users/admin/venvs/awsbilling		<--pwd
+/Users/admin/venvs/salesllm		<--pwd
+/Users/admin/venvs/mlx			<--pwd
+
+
+
+
+(ollama_env) admin@MacMiniNode4 llm % pip list
+Package         Version
+--------------- -----------
+numpy           2.3.2
+pandas          2.3.1
+pip             25.1.1
+psycopg2        2.9.10
+psycopg2-binary 2.9.10
+python-dateutil 2.9.0.post0
+pytz            2025.2
+six             1.17.0
+tabulate        0.9.0
+tzdata          2025.2
+
+(ollama_env) admin@MacMiniNode4 llm % python3 awsbilling.py 
+❓ Enter your billing question:
+> List all the services along with the cost in table for year 2025 Apr May Jun months in separate column and also give total as 4th column in descending order?
+
+📦 Fetching schema...
+
+🧠 Generating SQL using Gemma3:12b...
+
+📄 SQL Generated:
+SELECT
+    line_item_product_code AS service,
+    SUM(CASE WHEN EXTRACT(MONTH FROM aws_billing.bill_billing_period_start_date) = 4 THEN aws_billing.line_item_unblended_cost ELSE 0 END) AS april_2025,
+    SUM(CASE WHEN EXTRACT(MONTH FROM aws_billing.bill_billing_period_start_date) = 5 THEN aws_billing.line_item_unblended_cost ELSE 0 END) AS may_2025,
+    SUM(CASE WHEN EXTRACT(MONTH FROM aws_billing.bill_billing_period_start_date) = 6 THEN aws_billing.line_item_unblended_cost ELSE 0 END) AS june_2025,
+    SUM(aws_billing.line_item_unblended_cost) AS total_cost
+FROM
+    aws_billing
+WHERE
+    EXTRACT(YEAR FROM aws_billing.bill_billing_period_start_date) = 2025
+GROUP BY
+    line_item_product_code
+ORDER BY
+    total_cost DESC;
+
+🔄 Running query on database...
+
+📊 Query Output:
+
++-----------------------+--------------+------------+-------------+--------------+
+| service               |   april_2025 |   may_2025 |   june_2025 |   total_cost |
++=======================+==============+============+=============+==============+
+| AmazonEC2             |     398.05   |   408.273  |    467.829  |    1274.15   |
++-----------------------+--------------+------------+-------------+--------------+
+| AmazonQuickSight      |       0      |     0      |     91.2699 |      91.2699 |
++-----------------------+--------------+------------+-------------+--------------+
+| AmazonVPC             |      21.4998 |    22.24   |     21.0185 |      64.7583 |
++-----------------------+--------------+------------+-------------+--------------+
+| AmazonGuardDuty       |      16.1225 |    14.5669 |     22.6703 |      53.3597 |
++-----------------------+--------------+------------+-------------+--------------+
+| AmazonInspectorV2     |       5.5742 |     5.7224 |      9.7242 |      21.0208 |
++-----------------------+--------------+------------+-------------+--------------+
+| AmazonCloudWatch      |       6.2768 |     7.0332 |      7.1797 |      20.4897 |
++-----------------------+--------------+------------+-------------+--------------+
+| AmazonMacie           |       2.9791 |     4.2258 |      4.8007 |      12.0056 |
++-----------------------+--------------+------------+-------------+--------------+
+| AmazonS3              |       3.6099 |     3.7672 |      4.1906 |      11.5677 |
++-----------------------+--------------+------------+-------------+--------------+
+| awskms                |       2.3586 |     2.3494 |      2.3697 |       7.0777 |
++-----------------------+--------------+------------+-------------+--------------+
+| AWSCloudTrail         |       1.1199 |     1.1274 |      3.8011 |       6.0484 |
++-----------------------+--------------+------------+-------------+--------------+
+| AWSGlue               |       0      |     1.1099 |      1.451  |       2.5609 |
++-----------------------+--------------+------------+-------------+--------------+
+| AWSDataTransfer       |       0.49   |     0.43   |      0.58   |       1.5    |
++-----------------------+--------------+------------+-------------+--------------+
+| AmazonGlacier         |       0.432  |     0.432  |      0.432  |       1.296  |
++-----------------------+--------------+------------+-------------+--------------+
+| AmazonRDS             |       0.304  |     0.3066 |      0.304  |       0.9146 |
++-----------------------+--------------+------------+-------------+--------------+
+| AWSSecurityHub        |       0.1587 |     0.3718 |      0.21   |       0.7405 |
++-----------------------+--------------+------------+-------------+--------------+
+| AWSCostExplorer       |       0.05   |     0      |      0      |       0.05   |
++-----------------------+--------------+------------+-------------+--------------+
+| AWSLambda             |       0.0001 |     0.0395 |      0.0008 |       0.0404 |
++-----------------------+--------------+------------+-------------+--------------+
+| AmazonAthena          |       0      |     0.0119 |      0.0114 |       0.0233 |
++-----------------------+--------------+------------+-------------+--------------+
+| AWSQueueService       |       0      |     0      |      0.0001 |       0.0001 |
++-----------------------+--------------+------------+-------------+--------------+
+| AmazonECRPublic       |       0      |     0      |      0      |       0      |
++-----------------------+--------------+------------+-------------+--------------+
+| AWSSecretsManager     |       0      |     0      |      0      |       0      |
++-----------------------+--------------+------------+-------------+--------------+
+| AWSCloudFormation     |       0      |     0      |      0      |       0      |
++-----------------------+--------------+------------+-------------+--------------+
+| AmazonLocationService |       0      |     0      |      0      |       0      |
++-----------------------+--------------+------------+-------------+--------------+
+| AmazonSNS             |       0      |     0      |      0      |       0      |
++-----------------------+--------------+------------+-------------+--------------+
+| AmazonStates          |       0      |     0      |      0      |       0      |
++-----------------------+--------------+------------+-------------+--------------+
+
+📝 Generating summary...
+
+🕒 Summary generated in 28.7 seconds.
+
+Here's a summary of service costs for April, May, and June 2025, presented in descending order of total cost:
+
+AmazonEC2 represents the largest expense, costing $398.05 in April, $408.27 in May, and $467.83 in June, culminating in a total of $1274.15. AmazonQuickSight shows a significant increase from zero in April and May to $91.27 in June, for a total of $91.27. AmazonVPC costs consistently remain relatively low, averaging around $21-$22 per month, with a total of $64.76. 
+
+AmazonGuardDuty shows a fluctuating pattern, with monthly expenses ranging from $16.12 to $22.67 and a total cost of $53.36. Other services with notable costs include AmazonInspectorV2 ($21.02 total), AmazonCloudWatch ($20.49 total), and AmazonMacie ($12.01 total). Services like AmazonS3, awskms, AWSCloudTrail, AWSGlue, and AWSDataTransfer also contribute smaller amounts, falling within the $6-$12 range. The remaining listed services have minimal or zero cost throughout the three months. Notably, several services like AWSQueueService, AmazonECRPublic, AWSSecretsManager, AWSCloudFormation, AmazonLocationService, AmazonSNS, and AmazonStates all incurred no charges during the observed period.
+
+
+
+
+
+
+============================	BACKGROUND PROCESS	========================
+
+🔧 Step 1: Use tmux or screen for Persistent Sessions
+The most reliable non-sudo way to run long-lived processes.
+
+Install tmux:
+brew install tmux
+
+Start a new session:
+tmux new -s mysession
+
+Inside tmux:
+Start your services one by one:
+OLLAMA_HOST=0.0.0.0:11434 ollama serve > /tmp/ollama.log 2>&1 &
+
+
+1st set the environment
+python3 -m venv ollama_env
+source ollama_env/bin/activate
+
+
+To run flask app server for production use gunicorn and port has to be fixed (no auto discover port like flask)
+nohup python3 app.py > /tmp/flask.log 2>&1 &
+tail -n 5 /tmp/flask.log
+
+To Check the flask port
+ps aux | grep app.py | sort
+
+To detach the session without stopping anything:
+Ctrl + B, then press Dnohup ~/venvs/ollama_env2/bin/python3 app.py > /tmp/flask.log 2>&1 &
+
+To reattach later:
+tmux attach -t mysession
+Now even if you close the terminal or get disconnected, your services keep running.
+
+
+Ctrl+Z    # suspend process
+disown    # detach it from your terminal so it won’t die when you logout
+. Then logout	Shortcut keys:Ctrl+D → closes the shell session (logout) or type logout
+
+💡 Tip: If you skip disown, the process will die when you log out — so make sure to run disown first.
+
+All in one command with run flask with virtual env and disown and logout
+nohup /Users/admin/Downloads/llm/ollama_env/bin/python3 /Users/admin/Downloads/llm/app.py > /tmp/flask.log 2>&1 & disown && logout
+
+
+=============================================================
+
+
+
+
+
+=================	Version 2 app.py		=================
+
+from flask import Flask, request, jsonify, send_from_directory
+from awsbilling import fetch_schema, generate_sql, run_query, summarize_results
+import socket
+import pandas as pd
+import time
+
+DEFAULT_PORT = 5050
+
+app = Flask(__name__, static_folder=".", static_url_path="")
+
+def find_free_port(start_port):
+    port = start_port
+    while True:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            if s.connect_ex(("0.0.0.0", port)) != 0:
+                return port
+        port += 1
+
+def get_ip():
+    """Get the local IP address of the machine."""
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        s.connect(('8.8.8.8', 80))  # doesn't have to be reachable
+        ip = s.getsockname()[0]
+    except Exception:
+        ip = '127.0.0.1'
+    finally:
+        s.close()
+    return ip
+
+@app.route("/")
+def serve_index():
+    return send_from_directory(".", "index.html")
+
+@app.route("/ask", methods=["POST"])
+def ask_question():
+    data = request.get_json()
+    question = data.get("question", "").strip()
+    if not question:
+        return jsonify({"error": "No question provided"}), 400
+
+    try:
+        t0 = time.time()
+        schema = fetch_schema()
+        sql = generate_sql(question, schema)
+        df = run_query(sql)
+        summary = summarize_results(df, question)
+        return jsonify({
+            "sql": sql,
+            "table": df.to_dict(orient="records"),
+            "columns": list(df.columns),
+            "summary": summary,
+            "time": round(time.time() - t0, 2)
+        })
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+if __name__ == "__main__":
+    port = find_free_port(DEFAULT_PORT)
+    ip = get_ip()
+    print(f"✅ Starting server on http://{ip}:{port}")
+    # Run without debug and without reloader for background safe running
+    app.run(host="0.0.0.0", port=port, debug=False, use_reloader=False)
+
+
+
+
+
+
+=============index.html version =====================
+
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modern Chat with Table & Dark/Light Mode</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* Reset and base */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+        Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+      margin: 0;
+      background: #121212;
+      color: #e0e0e0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    header {
+      background: linear-gradient(90deg, #008080, #00bcd4);
+      color: #fff;
+      padding: 20px 30px;
+      font-weight: 700;
+      font-size: 1.5rem;
+      box-shadow: 0 3px 6px rgba(0,188,212,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    
+    #date-container {
+      text-align: center;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 8px 0;
+      background: #004d4d;
+      user-select: none;
+      color: #a0d8d8;
+      border-radius: 0 0 12px 12px;
+      font-variant: small-caps;
+      letter-spacing: 0.05em;
+      user-select: none;
+    }
+
+    #chat-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 32px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: #1e2a2a;
+      border-radius: 0 0 16px 16px;
+      transition: background-color 0.3s ease;
+      scrollbar-width: thin;
+      scrollbar-color: #00bcd4 #122222;
+      position: relative;
+    }
+    #chat-container::-webkit-scrollbar {
+      width: 8px;
+    }
+    #chat-container::-webkit-scrollbar-track {
+      background: #122222;
+      border-radius: 10px;
+    }
+    #chat-container::-webkit-scrollbar-thumb {
+      background-color: #00bcd4;
+      border-radius: 10px;
+    }
+
+    .message {
+      max-width: 65%;
+      padding: 18px 26px;
+      border-radius: 24px;
+      line-height: 1.5;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      font-weight: 500;
+      font-size: 1rem;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeInUp 0.4s forwards ease;
+      position: relative;
+    }
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #009688, #00bcd4);
+      color: white;
+      border-bottom-right-radius: 6px;
+      box-shadow: 0 6px 12px rgba(0,188,212,0.4);
+    }
+    .bot {
+      align-self: flex-start;
+      background: #004d4d;
+      color: #a0d8d8;
+      border-bottom-left-radius: 6px;
+      box-shadow: 0 6px 12px rgba(0,128,128,0.4);
+      font-feature-settings: "liga" on;
+    }
+
+    /* Time on right side inside message, bold */
+    .message .time {
+      position: absolute;
+      right: 16px;
+      bottom: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      opacity: 0.8;
+      user-select: none;
+      font-family: 'Inter', sans-serif;
+      pointer-events: none;
+      color: #d0f0f0;
+    }
+
+    /* Response time below bot message */
+    .bot .response-time {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #6dd3d3;
+      user-select: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .input-area {
+      display: flex;
+      padding: 16px 32px;
+      background: linear-gradient(90deg, #008080, #00bcd4);
+      border-top: 1px solid #00796b;
+      user-select: none;
+    }
+    textarea {
+      flex: 1;
+      padding: 14px 20px;
+      resize: none;
+      border-radius: 28px;
+      border: none;
+      font-size: 1.1em;
+      font-weight: 600;
+      background-color: #004d4d;
+      color: #cceeee;
+      box-shadow: inset 0 0 8px #009688;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+      min-height: 44px;
+      user-select: text;
+    }
+    textarea::placeholder {
+      color: #7fbfbf;
+      font-weight: 400;
+    }
+    textarea:focus {
+      outline: none;
+      background-color: #00796b;
+      box-shadow: 0 0 12px 2px #00bcd4;
+      color: #e0f7f7;
+    }
+
+    button {
+      margin-left: 16px;
+      padding: 0 28px;
+      background: #00bcd4;
+      border: none;
+      color: white;
+      font-weight: 700;
+      border-radius: 28px;
+      cursor: pointer;
+      font-size: 1.15em;
+      box-shadow: 0 6px 15px rgba(0,188,212,0.6);
+      transition: background-color 0.3s ease, transform 0.15s ease;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    button:hover {
+      background: #26c6da;
+      transform: scale(1.06);
+      box-shadow: 0 8px 20px rgba(38,198,218,0.8);
+    }
+    button:active {
+      transform: scale(0.95);
+    }
+
+    /* Table styling inside bot message */
+    .bot table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #b2f0f0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 12px rgba(0, 188, 212, 0.5);
+    }
+    .bot th, .bot td {
+      border: none;
+      padding: 10px 14px;
+      text-align: left;
+      background: #00796b;
+    }
+    .bot th {
+      background-color: #009688;
+      font-weight: 700;
+    }
+    .bot tr:nth-child(even) td {
+      background-color: #00675b;
+    }
+
+    /* Toggle switch with sun/moon icons */
+    .toggle-switch {
+      position: relative;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      width: 56px;
+      height: 30px;
+      background: #bbb;
+      border-radius: 15px;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .slider {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 26px;
+      height: 26px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.3s ease, color 0.3s ease;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 18px;
+      color: #f39c12;
+      user-select: none;
+    }
+    .icon-sun,
+    .icon-moon {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      pointer-events: none;
+      user-select: none;
+    }
+    .icon-sun {
+      left: 6px;
+      color: #f1c40f;
+      opacity: 1;
+      transition: opacity 0.3s ease;
+    }
+    .icon-moon {
+      right: 6px;
+      color: #555;
+      opacity: 0.4;
+      transition: opacity 0.3s ease;
+    }
+    input:checked + .slider {
+      transform: translateX(26px);
+      color: #f1c40f;
+    }
+    input:checked ~ .icon-sun {
+      opacity: 0.4;
+    }
+    input:checked ~ .icon-moon {
+      opacity: 1;
+      color: #f1c40f;
+    }
+
+    /* Light mode styles */
+    body.light {
+      background: #e8f1f2;
+      color: #202c33;
+    }
+    body.light header {
+      background: linear-gradient(90deg, #2196f3, #64b5f6);
+      color: #fff;
+      box-shadow: 0 3px 6px rgba(33, 150, 243, 0.6);
+    }
+    body.light #date-container {
+      background: #bbdefb;
+      color: #0d47a1;
+      font-variant: small-caps;
+    }
+    body.light #chat-container {
+      background: #f9fbfc;
+    }
+    body.light .message.user {
+      background: linear-gradient(135deg, #64b5f6, #42a5f5);
+      color: #fff;
+      border-bottom-right-radius: 6px;
+      box-shadow: 0 6px 12px rgba(66,165,245,0.4);
+    }
+    body.light .message.bot {
+      background: #c9e8f8;
+      color: #16425b;
+      border-bottom-left-radius: 6px;
+      box-shadow: 0 6px 12px rgba(33,150,243,0.3);
+      font-feature-settings: "liga" on;
+    }
+    body.light .input-area {
+      background: linear-gradient(90deg, #2196f3, #64b5f6);
+      border-top: 1px solid #1976d2;
+    }
+    body.light textarea {
+      background-color: #d1e8ff;
+      color: #16425b;
+      box-shadow: inset 0 0 8px #64b5f6;
+    }
+    body.light textarea::placeholder {
+      color: #6a91af;
+    }
+    body.light textarea:focus {
+      background-color: #a6c9ff;
+      box-shadow: 0 0 12px 2px #2196f3;
+      color: #0c2340;
+    }
+    body.light button {
+      background: #42a5f5;
+      color: #fff;
+      box-shadow: 0 6px 15px rgba(66,165,245,0.7);
+    }
+    body.light button:hover {
+      background: #64b5f6;
+    }
+
+    /* Typing animation */
+    #typing-indicator {
+      align-self: flex-start;
+      font-style: italic;
+      color: #a0d8d8;
+      font-weight: 500;
+      font-size: 0.9rem;
+      user-select: none;
+      opacity: 0;
+      animation: fadeIn 0.5s forwards;
+      margin-left: 8px;
+      position: relative;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Dot typing animation */
+    .dot-typing::after {
+      content: '...';
+      animation: blink 1.2s infinite;
+    }
+    @keyframes blink {
+      0%, 20% { opacity: 0; }
+      50% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    Chat Interface
+    <label class="toggle-switch" title="Toggle light/dark mode">
+      <input type="checkbox" id="mode-toggle" aria-label="Toggle light/dark mode" />
+      <span class="slider" aria-hidden="true">☀️</span>
+      <span class="icon-sun" aria-hidden="true">☀️</span>
+      <span class="icon-moon" aria-hidden="true">🌙</span>
+    </label>
+  </header>
+
+  <div id="date-container" aria-live="polite" aria-atomic="true">
+    <!-- Date will appear here -->
+  </div>
+
+  <main id="chat-container" role="log" aria-live="polite" aria-relevant="additions">
+    <!-- Messages go here -->
+  </main>
+
+  <div class="input-area">
+    <textarea
+      id="chat-input"
+      placeholder="Type your message..."
+      rows="1"
+      spellcheck="false"
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="off"
+      aria-label="Type your message here"
+    ></textarea>
+    <button id="send-btn" aria-label="Send message">
+      ➤
+    </button>
+  </div>
+
+  <script>
+    const toggle = document.getElementById("mode-toggle");
+    const body = document.body;
+    const slider = document.querySelector(".slider");
+    const input = document.getElementById("chat-input");
+    const sendBtn = document.getElementById("send-btn");
+    const chatContainer = document.getElementById("chat-container");
+    const dateContainer = document.getElementById("date-container");
+
+    // Format a Date object to "hh:mm AM/PM" string
+    function formatTime(date) {
+      return date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+    }
+
+    // Format date to a readable string e.g. "Monday, August 11, 2025"
+    function formatDate(date) {
+      return date.toLocaleDateString(undefined, {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+    }
+
+    // Load saved mode from localStorage
+    if(localStorage.getItem("mode") === "light") {
+      body.classList.add("light");
+      toggle.checked = true;
+      slider.textContent = "🌙";
+    } else {
+      slider.textContent = "☀️";
+    }
+
+    toggle.addEventListener("change", () => {
+      if(toggle.checked) {
+        body.classList.add("light");
+        slider.textContent = "🌙";
+        localStorage.setItem("mode", "light");
+      } else {
+        body.classList.remove("light");
+        slider.textContent = "☀️";
+        localStorage.setItem("mode", "dark");
+      }
+      input.focus();
+    });
+
+    // Auto-resize textarea height on input
+    input.addEventListener("input", () => {
+      input.style.height = "auto";
+      input.style.height = input.scrollHeight + "px";
+    });
+
+    // Show current date in date container once per day
+    function updateDateDisplay() {
+      const now = new Date();
+      dateContainer.textContent = formatDate(now);
+    }
+    updateDateDisplay();
+
+    // Append message with time aligned right
+    function appendMessage(text, sender, isHtml = false, responseTimeSec = null) {
+      const msg = document.createElement("div");
+      msg.classList.add("message", sender);
+
+      if(isHtml) {
+        msg.innerHTML = text;
+      } else {
+        msg.textContent = text;
+      }
+
+      // Add time span inside message in bold
+      const timeSpan = document.createElement("span");
+      timeSpan.classList.add("time");
+      timeSpan.textContent = formatTime(new Date());
+      msg.appendChild(timeSpan);
+
+      // If bot and responseTimeSec given, add below text
+      if(sender === "bot" && typeof responseTimeSec === "number") {
+        const rtSpan = document.createElement("span");
+        rtSpan.classList.add("response-time");
+        rtSpan.textContent = `Response time: ${responseTimeSec.toFixed(2)}s`;
+        msg.appendChild(rtSpan);
+      }
+
+      chatContainer.appendChild(msg);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    // Typing indicator element
+    let typingIndicator = null;
+    function showTypingIndicator() {
+      typingIndicator = document.createElement("div");
+      typingIndicator.id = "typing-indicator";
+      typingIndicator.textContent = "Generating";
+      typingIndicator.classList.add("dot-typing");
+      chatContainer.appendChild(typingIndicator);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+    function removeTypingIndicator() {
+      if(typingIndicator) {
+        typingIndicator.remove();
+        typingIndicator = null;
+      }
+    }
+
+    // Render HTML table from columns and rows array
+    function renderTable(columns, rows) {
+      let html = '<table><thead><tr>';
+      for (const col of columns) {
+        html += `<th>${col}</th>`;
+      }
+      html += '</tr></thead><tbody>';
+      for (const row of rows) {
+        html += '<tr>';
+        for (const col of columns) {
+          let val = row[col];
+          if(val === null || val === undefined) val = '';
+          html += `<td>${val}</td>`;
+        }
+        html += '</tr>';
+      }
+      html += '</tbody></table>';
+      return html;
+    }
+
+    // Send message to backend, show typing indicator, and display response with timing
+    async function sendMessage() {
+      const message = input.value.trim();
+      if(!message) return;
+
+      appendMessage(message, "user");
+      input.value = "";
+      input.style.height = "auto";
+
+      showTypingIndicator();
+
+      const startTime = performance.now();
+
+      try {
+        const resp = await fetch("/ask", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({question: message})
+        });
+
+        const endTime = performance.now();
+        const responseDuration = (endTime - startTime) / 1000; // seconds
+
+        removeTypingIndicator();
+
+        const data = await resp.json();
+
+        if(resp.ok) {
+          if(data.table && data.columns) {
+            const tableHtml = renderTable(data.columns, data.table);
+            const combinedHtml = tableHtml + `<p style="margin-top:10px;">${data.summary || ""}</p>`;
+            appendMessage(combinedHtml, "bot", true, responseDuration);
+          } else {
+            appendMessage(data.summary || "No response from server.", "bot", false, responseDuration);
+          }
+        } else {
+          appendMessage(`Error: ${data.error}`, "bot", false, responseDuration);
+        }
+      } catch(err) {
+        removeTypingIndicator();
+        appendMessage(`Error connecting to server.`, "bot");
+      }
+    }
+
+    sendBtn.addEventListener("click", sendMessage);
+
+    // Send message on Enter (without Shift)
+    input.addEventListener("keydown", (e) => {
+      if(e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+========================	Version 1 app.py	=================
+
+
+
+
+from flask import Flask, request, jsonify, send_from_directory
+from awsbilling import fetch_schema, generate_sql, run_query, summarize_results
+import socket
+import pandas as pd
+import time
+
+DEFAULT_PORT = 5050
+
+app = Flask(__name__, static_folder=".", static_url_path="")
+
+def find_free_port(start_port):
+    port = start_port
+    while True:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            if s.connect_ex(("0.0.0.0", port)) != 0:
+                return port
+        port += 1
+
+@app.route("/")
+def serve_index():
+    return send_from_directory(".", "index.html")
+
+@app.route("/ask", methods=["POST"])
+def ask_question():
+    data = request.get_json()
+    question = data.get("question", "").strip()
+    if not question:
+        return jsonify({"error": "No question provided"}), 400
+
+    try:
+        t0 = time.time()
+        schema = fetch_schema()
+        sql = generate_sql(question, schema)
+        df = run_query(sql)
+        summary = summarize_results(df, question)
+        return jsonify({
+            "sql": sql,
+            "table": df.to_dict(orient="records"),
+            "columns": list(df.columns),
+            "summary": summary,
+            "time": round(time.time() - t0, 2)
+        })
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+if __name__ == "__main__":
+    port = find_free_port(DEFAULT_PORT)
+    print(f"✅ Starting server on http://0.0.0.0:{port}")
+    app.run(host="0.0.0.0", port=port, debug=True)
+
+
+
+
+
+===================	version 1 ollama code	==========================
+
+
+
+import psycopg2
+import pandas as pd
+import ollama
+import time
+from tabulate import tabulate
+
+DB_CONFIG = {
+    "dbname": "llmdb",
+    "user": "llmuser",
+    "password": "llmpassword",
+    "host": "localhost",
+    "port": 5432,
+}
+
+MODEL = "gemma3:12b"
+
+def fetch_schema():
+    conn = psycopg2.connect(**DB_CONFIG)
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT table_name, column_name, data_type
+        FROM information_schema.columns
+        WHERE table_schema = 'public'
+    """)
+    schema = cur.fetchall()
+    cur.close()
+    conn.close()
+    return schema
+
+def clean_sql_output(response):
+    lines = response.splitlines()
+    cleaned_lines = [line for line in lines if not line.strip().lower().startswith("sql")]
+    return "\n".join(cleaned_lines).strip("`").strip()
+
+def generate_sql(question, schema):
+    schema_text = "\n".join([f"{t}.{c} ({d})" for t, c, d in schema])
+    prompt = (
+        f"You are an expert data analyst. Based only on the schema below, write an accurate SQL query "
+        f"to answer the question. Do not assume any years or hardcode values. If user requests separate month columns, "
+        f"build them dynamically. Do not include any markdown formatting like ``` or sql prefix.\n\n"
+        f"Schema:\n{schema_text}\n\n"
+        f"User Question:\n{question}\n\nSQL Query:"
+    )
+    response = ollama.chat(model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return clean_sql_output(response["message"]["content"])
+
+def run_query(sql):
+    conn = psycopg2.connect(**DB_CONFIG)
+    cur = conn.cursor()
+    try:
+        cur.execute(sql)
+        columns = [desc[0] for desc in cur.description]
+        rows = cur.fetchall()
+    except Exception as e:
+        cur.close()
+        conn.close()
+        raise RuntimeError(f"❌ SQL Error: {e}")
+    cur.close()
+    conn.close()
+    return pd.DataFrame(rows, columns=columns)
+
+def summarize_results(df, question):
+    data_summary = df.to_string(index=False)
+    prompt = (
+        f"You are a helpful analyst. Based only on the table data below, summarize the findings in 200 to 250 words. "
+        f"Include specific numbers and trends. Do not mention SQL, database, or internal column names.\n\n"
+        f"User Question:\n{question}\n\n"
+        f"Table Data:\n{data_summary}\n\nSummary:"
+    )
+    response = ollama.chat(model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return response["message"]["content"].strip()
+
+def main():
+    print("❓ Enter your billing question:")
+    question = input("> ").strip()
+
+    print("\n📦 Fetching schema...")
+    schema = fetch_schema()
+
+    print("\n🧠 Generating SQL using Gemma3:12b...")
+    t0 = time.time()
+    try:
+        sql = generate_sql(question, schema)
+        print(f"\n📄 SQL Generated:\n{sql}\n")
+    except Exception as e:
+        print(f"❌ Failed to generate SQL: {e}")
+        return
+
+    print("🔄 Running query on database...")
+    try:
+        df = run_query(sql)
+    except Exception as e:
+        print(e)
+        return
+
+    print("\n📊 Query Output:\n")
+    print(tabulate(df, headers='keys', tablefmt='grid', showindex=False))
+
+    print("\n📝 Generating summary...")
+    summary = summarize_results(df, question)
+    print(f"\n🕒 Summary generated in {round(time.time() - t0, 2)} seconds.\n")
+    print(summary)
+
+if __name__ == "__main__":
+    main()
+
+
+
+
+
+
+
+=================	Version2 ollama code	============================
+
+
+import psycopg2
+import pandas as pd
+import ollama
+import time
+from tabulate import tabulate
+import re
+
+DB_CONFIG = {
+    "dbname": "llmdb",
+    "user": "llmuser",
+    "password": "llmpassword",
+    "host": "localhost",
+    "port": 5432,
+}
+
+MODEL = "gemma3:12b"
+
+
+def fetch_schema():
+    try:
+        conn = psycopg2.connect(**DB_CONFIG)
+        cur = conn.cursor()
+        cur.execute("""
+            SELECT table_name, column_name, data_type
+            FROM information_schema.columns
+            WHERE table_schema = 'public'
+        """)
+        schema = cur.fetchall()
+        cur.close()
+        conn.close()
+        return schema
+    except Exception as e:
+        print(f"❌ Failed to fetch schema: {e}")
+        return []
+
+
+def clean_sql_output(response):
+    # Remove markdown, code blocks, and any non-SQL text
+    text = response.strip()
+    text = re.sub(r"^```.*\n?", "", text)
+    text = re.sub(r"```$", "", text)
+    # Remove lines starting with "Summary" or non-SQL text
+    lines = [line for line in text.splitlines() if not re.match(r'^\s*(Summary|Explanation|Answer)', line)]
+    # Return cleaned SQL
+    return "\n".join(lines).strip()
+
+
+def generate_sql(question, schema):
+    schema_text = "\n".join([f"{t}.{c} ({d})" for t, c, d in schema])
+    prompt = (
+        f"You are an expert data analyst. Based only on the schema below, write only a SQL query "
+        f"to answer the question. Do not include any explanation, comments, or markdown. "
+        f"Do not hallucinate years or months; use dynamic calculations. Round all numeric values to 2 decimals.\n\n"
+        f"Schema:\n{schema_text}\n\n"
+        f"User Question:\n{question}\n\nSQL Query:"
+    )
+    try:
+        response = ollama.chat(model=MODEL, messages=[{"role": "user", "content": prompt}])
+        return clean_sql_output(response["message"]["content"])
+    except Exception as e:
+        print(f"❌ Failed to generate SQL: {e}")
+        return None
+
+
+def run_query(sql):
+    try:
+        conn = psycopg2.connect(**DB_CONFIG)
+        cur = conn.cursor()
+        cur.execute(sql)
+        columns = [desc[0] for desc in cur.description]
+        rows = cur.fetchall()
+        cur.close()
+        conn.close()
+        return pd.DataFrame(rows, columns=columns)
+    except Exception as e:
+        print(f"❌ SQL execution failed: {e}")
+        return pd.DataFrame()
+
+
+def summarize_results(df, question):
+    if df.empty:
+        return "⚠️ No data available to summarize."
+    data_summary = df.round(2).to_string(index=False)
+    prompt = (
+        f"You are a helpful analyst. Based only on the table data below, summarize the findings in 200 to 250 words. "
+        f"Include specific numbers and trends. Do not mention SQL, database, or internal column names.\n\n"
+        f"User Question:\n{question}\n\n"
+        f"Table Data:\n{data_summary}\n\nSummary:"
+    )
+    try:
+        response = ollama.chat(model=MODEL, messages=[{"role": "user", "content": prompt}])
+        return response["message"]["content"].strip()
+    except Exception as e:
+        return f"⚠️ Failed to generate summary: {e}"
+
+
+def main():
+    print("❓ Enter your billing question:")
+    question = input("> ").strip()
+
+    print("\n📦 Fetching schema...")
+    schema = fetch_schema()
+    if not schema:
+        print("❌ Cannot proceed without schema.")
+        return
+
+    print("\n🧠 Generating SQL using Gemma3:12b...")
+    t0 = time.time()
+    sql = generate_sql(question, schema)
+    if not sql:
+        print("❌ SQL generation failed. Exiting.")
+        return
+    print(f"\n📄 SQL Generated:\n{sql}\n")
+
+    print("🔄 Running query on database...")
+    df = run_query(sql)
+    if df.empty:
+        print("\n⚠️ Query returned no data. Please check your question or available months/years in the database.")
+        return
+
+    print("\n📊 Query Output:\n")
+    print(tabulate(df.round(2), headers='keys', tablefmt='grid', showindex=False))
+
+    print("\n📝 Generating summary...")
+    summary = summarize_results(df, question)
+    print(f"\n🕒 Summary generated in {round(time.time() - t0, 2)} seconds.\n")
+    print(summary)
+
+
+if __name__ == "__main__":
+    main()
+
+
+
+
+
+
+================================	VERSION 3 OLLAMA CODE (RAG+VECTOR DB (CHROMA))	==================================
+
+
+import os
+import time
+import json
+from datetime import datetime
+
+import psycopg2
+import pandas as pd
+from tabulate import tabulate
+import ollama
+
+# --- NEW: RAG / Vector DB ---
+import chromadb
+from chromadb.config import Settings
+from sentence_transformers import SentenceTransformer
+
+# ----------------------------
+# Config
+# ----------------------------
+DB_CONFIG = {
+    "dbname": "llmdb",
+    "user": "llmuser",
+    "password": "llmpassword",
+    "host": "localhost",
+    "port": 5432,
+}
+
+MODEL = "gemma3:12b"
+PERSIST_DIR = "./rag_store"
+SCHEMA_COLLECTION = "schema_collection"
+HISTORY_COLLECTION = "history_collection"
+SCHEMA_REFRESH_SECS = 3600  # auto-refresh embeddings every 60 minutes
+
+# ----------------------------
+# Embeddings / Vector DB Setup
+# ----------------------------
+def get_embedder():
+    # Small, fast, good-enough for RAG
+    return SentenceTransformer("all-MiniLM-L6-v2")
+
+def get_chroma():
+    return chromadb.Client(
+        Settings(
+            persist_directory=PERSIST_DIR,
+            is_persistent=True,
+        )
+    )
+
+def get_or_create_collection(client, name):
+    try:
+        return client.get_collection(name)
+    except Exception:
+        return client.create_collection(name)
+
+def load_last_schema_refresh_ts():
+    ts_path = os.path.join(PERSIST_DIR, "schema_last_refresh.txt")
+    if not os.path.exists(ts_path):
+        return 0
+    try:
+        with open(ts_path, "r") as f:
+            return float(f.read().strip())
+    except Exception:
+        return 0
+
+def save_schema_refresh_ts():
+    os.makedirs(PERSIST_DIR, exist_ok=True)
+    ts_path = os.path.join(PERSIST_DIR, "schema_last_refresh.txt")
+    with open(ts_path, "w") as f:
+        f.write(str(time.time()))
+
+# ----------------------------
+# Database / Schema
+# ----------------------------
+def fetch_schema():
+    conn = psycopg2.connect(**DB_CONFIG)
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT table_name, column_name, data_type
+        FROM information_schema.columns
+        WHERE table_schema = 'public'
+        ORDER BY table_name, ordinal_position
+    """)
+    rows = cur.fetchall()
+    cur.close()
+    conn.close()
+    return rows  # list of (table, column, datatype)
+
+# ----------------------------
+# RAG: Ingest & Retrieve
+# ----------------------------
+def make_schema_docs(schema_rows):
+    docs = []
+    ids = []
+    metadatas = []
+    for idx, (t, c, d) in enumerate(schema_rows):
+        doc = f"Table: {t}\nColumn: {c}\nType: {d}\n"
+        docs.append(doc)
+        ids.append(f"{t}.{c}")
+        metadatas.append({"table": t, "column": c, "dtype": d})
+    return ids, docs, metadatas
+
+def upsert_schema_embeddings(chroma_client, embedder, schema_rows):
+    coll = get_or_create_collection(chroma_client, SCHEMA_COLLECTION)
+    ids, docs, metas = make_schema_docs(schema_rows)
+
+    BATCH = 500
+    for i in range(0, len(ids), BATCH):
+        bid = ids[i:i+BATCH]
+        bdocs = docs[i:i+BATCH]
+        bmetas = metas[i:i+BATCH]
+        embeddings = embedder.encode(bdocs).tolist()
+        try:
+            coll.delete(ids=bid)
+        except Exception:
+            pass
+        coll.add(ids=bid, documents=bdocs, metadatas=bmetas, embeddings=embeddings)
+
+def ensure_schema_in_rag(chroma_client, embedder):
+    last = load_last_schema_refresh_ts()
+    if (time.time() - last) < SCHEMA_REFRESH_SECS:
+        return  # still fresh
+    schema_rows = fetch_schema()
+    upsert_schema_embeddings(chroma_client, embedder, schema_rows)
+    save_schema_refresh_ts()
+
+def retrieve_context(chroma_client, embedder, question, k_schema=24, k_history=6):
+    schema_coll = get_or_create_collection(chroma_client, SCHEMA_COLLECTION)
+    hist_coll = get_or_create_collection(chroma_client, HISTORY_COLLECTION)
+
+    q_emb = embedder.encode([question]).tolist()[0]
+
+    schema_docs = []
+    history_docs = []
+
+    try:
+        s_res = schema_coll.query(query_embeddings=[q_emb], n_results=k_schema)
+        schema_docs = (s_res.get("documents") or [[]])[0]
+    except Exception:
+        schema_docs = []
+
+    try:
+        h_res = hist_coll.query(query_embeddings=[q_emb], n_results=k_history)
+        history_docs = (h_res.get("documents") or [[]])[0]
+    except Exception:
+        history_docs = []
+
+    context_parts = []
+    if schema_docs:
+        context_parts.append("Relevant Schema Columns:\n" + "\n".join(schema_docs))
+    if history_docs:
+        context_parts.append("Relevant Past Queries & Summaries:\n" + "\n---\n".join(history_docs))
+
+    return "\n\n".join(context_parts).strip()
+
+def store_history(chroma_client, embedder, question, sql, summary):
+    hist_coll = get_or_create_collection(chroma_client, HISTORY_COLLECTION)
+    doc = (
+        f"Question:\n{question}\n\n"
+        f"Generated SQL:\n{sql}\n\n"
+        f"Summary:\n{summary}\n"
+    )
+    emb = embedder.encode([doc]).tolist()
+    doc_id = f"hist-{int(time.time())}"
+    hist_coll.add(ids=[doc_id], documents=[doc], metadatas=[{"ts": time.time()}], embeddings=emb)
+
+# ----------------------------
+# LLM helpers
+# ----------------------------
+def clean_sql_output(response):
+    lines = response.splitlines()
+    cleaned_lines = []
+    for line in lines:
+        line_lower = line.strip().lower()
+        if line_lower in ("sql", "```sql", "```"):
+            continue
+        cleaned_lines.append(line)
+    return "\n".join(cleaned_lines).strip()
+
+def generate_sql(question, context_text):
+    prompt = (
+        "You are an expert data analyst.\n"
+        "Use ONLY the provided context to write a correct SQL query that answers the question.\n"
+        "- Do not assume years or hardcode dates; derive date ranges from actual data.\n"
+        "- If the user requests separate month columns, build them dynamically.\n"
+        "- Output ONLY pure SQL (no markdown, no ``` blocks, no 'SQL:' prefix).\n\n"
+        f"Context:\n{context_text}\n\n"
+        f"User Question:\n{question}\n\n"
+        "SQL:"
+    )
+    response = ollama.chat(model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return clean_sql_output(response["message"]["content"])
+
+def run_query(sql):
+    conn = psycopg2.connect(**DB_CONFIG)
+    cur = conn.cursor()
+    try:
+        cur.execute(sql)
+        columns = [desc[0] for desc in cur.description]
+        rows = cur.fetchall()
+    except Exception as e:
+        cur.close()
+        conn.close()
+        raise RuntimeError(f"❌ SQL Error: {e}")
+    cur.close()
+    conn.close()
+    return pd.DataFrame(rows, columns=columns)
+
+def summarize_results(df, question):
+    if df.empty:
+        return (
+            "No matching rows were found for this question based on the current data. "
+            "If you expect results, consider broadening the time window or verifying that the relevant data "
+            "has been ingested."
+        )
+    display_df = df.head(200)
+    data_summary = display_df.to_string(index=False)
+
+    prompt = (
+        "You are a helpful analyst. Based ONLY on the table data below, summarize the findings in 200 to 250 words. "
+        "Include specific numbers, ranges, and trends. Do NOT mention SQL, databases, or internal column names.\n\n"
+        f"User Question:\n{question}\n\n"
+        f"Table Data (first {len(display_df)} rows shown):\n{data_summary}\n\n"
+        "Summary:"
+    )
+    response = ollama.chat(model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return response["message"]["content"].strip()
+
+# ----------------------------
+# Orchestration
+# ----------------------------
+def main():
+    print("❓ Enter your billing question:")
+    question = input("> ").strip()
+
+    t0 = time.time()
+    print("\n🗂️  Initializing vector DB...")
+    embedder = get_embedder()
+    chroma_client = get_chroma()
+
+    print("🔄 Ensuring schema embeddings are fresh (auto-refresh ≤ 60 min)...")
+    ensure_schema_in_rag(chroma_client, embedder)
+
+    print("🧭 Retrieving relevant context from vector DB...")
+    context_text = retrieve_context(chroma_client, embedder, question)
+
+    print("\n🧠 Generating SQL with RAG + Gemma3:12b...")
+    t_sql0 = time.time()
+    try:
+        sql = generate_sql(question, context_text)
+        print(f"\n📄 SQL Generated (clean):\n{sql}\n")
+    except Exception as e:
+        print(f"❌ Failed to generate SQL: {e}")
+        return
+    t_sql = time.time() - t_sql0
+
+    print("🚀 Running query on PostgreSQL...")
+    try:
+        df = run_query(sql)
+    except Exception as e:
+        print(e)
+        return
+
+    print("\n📊 Query Output (preview):\n")
+    print(tabulate(df.head(50), headers='keys', tablefmt='grid', showindex=False))
+    if len(df) > 50:
+        print(f"\n… ({len(df)-50} more rows hidden)")
+
+    print("\n📝 Generating summary...")
+    t_sum0 = time.time()
+    summary = summarize_results(df, question)
+    t_sum = time.time() - t_sum0
+    total = time.time() - t0
+
+    print(f"\n⏱️ Timings: SQL gen {t_sql:.2f}s | Summary {t_sum:.2f}s | Total {total:.2f}s\n")
+    print(summary)
+
+    try:
+        store_history(chroma_client, embedder, question, sql, summary)
+    except Exception:
+        pass
+
+if __name__ == "__main__":
+    main()
+
+
+
+
+
+
+
+
+
+===================================
+SLIGHT MODIFICATION REMOVED WORD RAG
+
+import os
+import time
+import json
+from datetime import datetime
+
+import psycopg2
+import pandas as pd
+from tabulate import tabulate
+import ollama
+
+# --- NEW: RAG / Vector DB ---
+import chromadb
+from chromadb.config import Settings
+from sentence_transformers import SentenceTransformer
+
+import re
+
+# ----------------------------
+# Config
+# ----------------------------
+DB_CONFIG = {
+    "dbname": "llmdb",
+    "user": "llmuser",
+    "password": "llmpassword",
+    "host": "localhost",
+    "port": 5432,
+}
+
+MODEL = "gemma3:12b"
+PERSIST_DIR = "./rag_store"
+SCHEMA_COLLECTION = "schema_collection"
+HISTORY_COLLECTION = "history_collection"
+SCHEMA_REFRESH_SECS = 3600  # auto-refresh embeddings every 60 minutes
+
+# ----------------------------
+# Embeddings / Vector DB Setup
+# ----------------------------
+def get_embedder():
+    # Small, fast, good-enough for RAG
+    return SentenceTransformer("all-MiniLM-L6-v2")
+
+def get_chroma():
+    return chromadb.Client(
+        Settings(
+            persist_directory=PERSIST_DIR,
+            is_persistent=True,
+        )
+    )
+
+def get_or_create_collection(client, name):
+    try:
+        return client.get_collection(name)
+    except Exception:
+        return client.create_collection(name)
+
+def load_last_schema_refresh_ts():
+    ts_path = os.path.join(PERSIST_DIR, "schema_last_refresh.txt")
+    if not os.path.exists(ts_path):
+        return 0
+    try:
+        with open(ts_path, "r") as f:
+            return float(f.read().strip())
+    except Exception:
+        return 0
+
+def save_schema_refresh_ts():
+    os.makedirs(PERSIST_DIR, exist_ok=True)
+    ts_path = os.path.join(PERSIST_DIR, "schema_last_refresh.txt")
+    with open(ts_path, "w") as f:
+        f.write(str(time.time()))
+
+# ----------------------------
+# Database / Schema
+# ----------------------------
+def fetch_schema():
+    conn = psycopg2.connect(**DB_CONFIG)
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT table_name, column_name, data_type
+        FROM information_schema.columns
+        WHERE table_schema = 'public'
+        ORDER BY table_name, ordinal_position
+    """)
+    rows = cur.fetchall()
+    cur.close()
+    conn.close()
+    return rows  # list of (table, column, datatype)
+
+# ----------------------------
+# RAG: Ingest & Retrieve
+# ----------------------------
+def make_schema_docs(schema_rows):
+    # Each doc = one column, with table, column, datatype
+    docs = []
+    ids = []
+    metadatas = []
+    for idx, (t, c, d) in enumerate(schema_rows):
+        doc = f"Table: {t}\nColumn: {c}\nType: {d}\n"
+        docs.append(doc)
+        ids.append(f"{t}.{c}")
+        metadatas.append({"table": t, "column": c, "dtype": d})
+    return ids, docs, metadatas
+
+def upsert_schema_embeddings(chroma_client, embedder, schema_rows):
+    coll = get_or_create_collection(chroma_client, SCHEMA_COLLECTION)
+    ids, docs, metas = make_schema_docs(schema_rows)
+
+    BATCH = 500
+    for i in range(0, len(ids), BATCH):
+        bid = ids[i:i+BATCH]
+        bdocs = docs[i:i+BATCH]
+        bmetas = metas[i:i+BATCH]
+        embeddings = embedder.encode(bdocs).tolist()
+        try:
+            coll.delete(ids=bid)
+        except Exception:
+            pass
+        coll.add(ids=bid, documents=bdocs, metadatas=bmetas, embeddings=embeddings)
+
+def ensure_schema_in_rag(chroma_client, embedder):
+    last = load_last_schema_refresh_ts()
+    if (time.time() - last) < SCHEMA_REFRESH_SECS:
+        return
+    schema_rows = fetch_schema()
+    upsert_schema_embeddings(chroma_client, embedder, schema_rows)
+    save_schema_refresh_ts()
+
+def retrieve_context(chroma_client, embedder, question, k_schema=24, k_history=6):
+    schema_coll = get_or_create_collection(chroma_client, SCHEMA_COLLECTION)
+    hist_coll = get_or_create_collection(chroma_client, HISTORY_COLLECTION)
+
+    q_emb = embedder.encode([question]).tolist()[0]
+
+    schema_docs = []
+    history_docs = []
+
+    try:
+        s_res = schema_coll.query(query_embeddings=[q_emb], n_results=k_schema)
+        schema_docs = (s_res.get("documents") or [[]])[0]
+    except Exception:
+        schema_docs = []
+
+    try:
+        h_res = hist_coll.query(query_embeddings=[q_emb], n_results=k_history)
+        history_docs = (h_res.get("documents") or [[]])[0]
+    except Exception:
+        history_docs = []
+
+    context_parts = []
+    if schema_docs:
+        context_parts.append("Relevant Schema Columns:\n" + "\n".join(schema_docs))
+    if history_docs:
+        context_parts.append("Relevant Past Queries & Summaries:\n" + "\n---\n".join(history_docs))
+
+    return "\n\n".join(context_parts).strip()
+
+def store_history(chroma_client, embedder, question, sql, summary):
+    hist_coll = get_or_create_collection(chroma_client, HISTORY_COLLECTION)
+    doc = (
+        f"Question:\n{question}\n\n"
+        f"Generated SQL:\n{sql}\n\n"
+        f"Summary:\n{summary}\n"
+    )
+    emb = embedder.encode([doc]).tolist()
+    doc_id = f"hist-{int(time.time())}"
+    hist_coll.add(ids=[doc_id], documents=[doc], metadatas=[{"ts": time.time()}], embeddings=emb)
+
+# ----------------------------
+# LLM helpers
+# ----------------------------
+def clean_sql_output(response):
+    text = response.strip()
+    # Remove triple backticks + optional language tag at start/end
+    text = re.sub(r"^```[a-zA-Z]*\n", "", text)
+    text = re.sub(r"\n```$", "", text)
+    lines = text.splitlines()
+    while lines and lines[0].strip().lower() == "sql":
+        lines.pop(0)
+    return "\n".join(lines).strip()
+
+def generate_sql(question, context_text):
+    prompt = (
+        "You are an expert data analyst.\n"
+        "Use ONLY the provided context to write a correct SQL query that answers the question.\n"
+        "- Do not assume years or hardcode dates; derive date ranges from actual data.\n"
+        "- If the user requests separate month columns, build them dynamically.\n"
+        "- Output ONLY pure SQL (no markdown, no ``` blocks, no 'SQL:' prefix).\n\n"
+        f"Context:\n{context_text}\n\n"
+        f"User Question:\n{question}\n\n"
+        "SQL:"
+    )
+    start = time.time()
+    response = ollama.chat(model=MODEL, messages=[{"role": "user", "content": prompt}])
+    duration = time.time() - start
+    print(f"🧠 Generating ...\n⏱️ Response time {duration:.2f} seconds")
+    return clean_sql_output(response["message"]["content"])
+
+def run_query(sql):
+    conn = psycopg2.connect(**DB_CONFIG)
+    cur = conn.cursor()
+    try:
+        cur.execute(sql)
+        columns = [desc[0] for desc in cur.description]
+        rows = cur.fetchall()
+    except Exception as e:
+        cur.close()
+        conn.close()
+        raise RuntimeError(f"❌ SQL Error: {e}")
+    cur.close()
+    conn.close()
+    return pd.DataFrame(rows, columns=columns)
+
+def summarize_results(df, question):
+    if df.empty:
+        return (
+            "No matching rows were found for this question based on the current data. "
+            "If you expect results, consider broadening the time window or verifying that the relevant data "
+            "has been ingested."
+        )
+    display_df = df.head(200)
+    data_summary = display_df.to_string(index=False)
+
+    prompt = (
+        "You are a helpful analyst. Based ONLY on the table data below, summarize the findings in 200 to 250 words. "
+        "Include specific numbers, ranges, and trends. Do NOT mention SQL, databases, or internal column names.\n\n"
+        f"User Question:\n{question}\n\n"
+        f"Table Data (first {len(display_df)} rows shown):\n{data_summary}\n\n"
+        "Summary:"
+    )
+    response = ollama.chat(model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return response["message"]["content"].strip()
+
+# ----------------------------
+# Orchestration
+# ----------------------------
+def main():
+    print("❓ Enter your billing question:")
+    question = input("> ").strip()
+
+    t0 = time.time()
+    embedder = get_embedder()
+    chroma_client = get_chroma()
+
+    ensure_schema_in_rag(chroma_client, embedder)
+
+    context_text = retrieve_context(chroma_client, embedder, question)
+
+    sql = None
+    try:
+        sql = generate_sql(question, context_text)
+    except Exception as e:
+        print(f"❌ Failed to generate SQL: {e}")
+        return
+
+    try:
+        df = run_query(sql)
+    except Exception as e:
+        print(e)
+        return
+
+    print("\n📊 Query Output (preview):\n")
+    print(tabulate(df.head(50), headers='keys', tablefmt='grid', showindex=False))
+    if len(df) > 50:
+        print(f"\n… ({len(df)-50} more rows hidden)")
+
+    print("\n📝 Generating summary...")
+    summary = summarize_results(df, question)
+
+    print(f"\n{summary}\n")
+
+    try:
+        store_history(chroma_client, embedder, question, sql, summary)
+    except Exception:
+        pass
+
+if __name__ == "__main__":
+    main()
+
+
+
+====================OLLAMA===================== LAST WORKING CODE WITH REGIONS DATASET==============================
+
+import os
+import time
+import json
+from datetime import datetime
+import re
+
+import psycopg2
+import pandas as pd
+from tabulate import tabulate
+import ollama
+from sqlalchemy import create_engine
+
+# --- RAG / Vector DB ---
+import chromadb
+from chromadb.config import Settings
+from sentence_transformers import SentenceTransformer
+
+# ----------------------------
+# Config
+# ----------------------------
+DB_CONFIG = {
+    "dbname": "llmdb",
+    "user": "llmuser",
+    "password": "llmpassword",
+    "host": "localhost",
+    "port": 5432,
+}
+
+MODEL = "gemma3:12b"
+PERSIST_DIR = "./rag_store"
+SCHEMA_COLLECTION = "schema_collection"
+HISTORY_COLLECTION = "history_collection"
+SCHEMA_REFRESH_SECS = 3600  # refresh every hour
+
+# ----------------------------
+# Embeddings / Vector DB Setup
+# ----------------------------
+def get_embedder():
+    return SentenceTransformer("all-MiniLM-L6-v2")
+
+def get_chroma():
+    return chromadb.Client(Settings(persist_directory=PERSIST_DIR, is_persistent=True))
+
+def get_or_create_collection(client, name):
+    try:
+        return client.get_collection(name)
+    except Exception:
+        return client.create_collection(name)
+
+def load_last_schema_refresh_ts():
+    ts_path = os.path.join(PERSIST_DIR, "schema_last_refresh.txt")
+    if not os.path.exists(ts_path):
+        return 0
+    try:
+        with open(ts_path, "r") as f:
+            return float(f.read().strip())
+    except Exception:
+        return 0
+
+def save_schema_refresh_ts():
+    os.makedirs(PERSIST_DIR, exist_ok=True)
+    ts_path = os.path.join(PERSIST_DIR, "schema_last_refresh.txt")
+    with open(ts_path, "w") as f:
+        f.write(str(time.time()))
+
+# ----------------------------
+# Database / Schema
+# ----------------------------
+def fetch_schema():
+    conn = psycopg2.connect(**DB_CONFIG)
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT table_name, column_name, data_type
+        FROM information_schema.columns
+        WHERE table_schema = 'public'
+        ORDER BY table_name, ordinal_position
+    """)
+    rows = cur.fetchall()
+    cur.close()
+    conn.close()
+    return rows
+
+def get_latest_two_months():
+    """Return the latest two months with data from aws_billing."""
+    conn = psycopg2.connect(**DB_CONFIG)
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT DISTINCT EXTRACT(YEAR FROM identity_time_interval)::int AS year,
+                        EXTRACT(MONTH FROM identity_time_interval)::int AS month
+        FROM aws_billing
+        ORDER BY year DESC, month DESC
+    """)
+    months = cur.fetchall()
+    cur.close()
+    conn.close()
+    if len(months) < 2:
+        raise ValueError("Not enough data to compare two months.")
+    return months[0], months[1]  # latest, previous
+
+# ----------------------------
+# RAG: Ingest & Retrieve
+# ----------------------------
+def make_schema_docs(schema_rows):
+    docs, ids, metadatas = [], [], []
+    for t, c, d in schema_rows:
+        docs.append(f"Table: {t}\nColumn: {c}\nType: {d}\n")
+        ids.append(f"{t}.{c}")
+        metadatas.append({"table": t, "column": c, "dtype": d})
+    return ids, docs, metadatas
+
+def upsert_schema_embeddings(chroma_client, embedder, schema_rows):
+    coll = get_or_create_collection(chroma_client, SCHEMA_COLLECTION)
+    ids, docs, metas = make_schema_docs(schema_rows)
+    BATCH = 500
+    for i in range(0, len(ids), BATCH):
+        bid = ids[i:i+BATCH]
+        bdocs = docs[i:i+BATCH]
+        bmetas = metas[i:i+BATCH]
+        embeddings = embedder.encode(bdocs).tolist()
+        try: coll.delete(ids=bid)
+        except Exception: pass
+        coll.add(ids=bid, documents=bdocs, metadatas=bmetas, embeddings=embeddings)
+
+def ensure_schema_in_rag(chroma_client, embedder):
+    last = load_last_schema_refresh_ts()
+    if (time.time() - last) < SCHEMA_REFRESH_SECS:
+        return
+    schema_rows = fetch_schema()
+    upsert_schema_embeddings(chroma_client, embedder, schema_rows)
+    save_schema_refresh_ts()
+
+def retrieve_context(chroma_client, embedder, question, k_schema=24, k_history=6):
+    schema_coll = get_or_create_collection(chroma_client, SCHEMA_COLLECTION)
+    hist_coll = get_or_create_collection(chroma_client, HISTORY_COLLECTION)
+    q_emb = embedder.encode([question]).tolist()[0]
+    schema_docs, history_docs = [], []
+
+    try:
+        s_res = schema_coll.query(query_embeddings=[q_emb], n_results=k_schema)
+        schema_docs = (s_res.get("documents") or [[]])[0]
+    except Exception: pass
+
+    try:
+        h_res = hist_coll.query(query_embeddings=[q_emb], n_results=k_history)
+        history_docs = (h_res.get("documents") or [[]])[0]
+    except Exception: pass
+
+    context_parts = []
+    if schema_docs: context_parts.append("Relevant Schema Columns:\n" + "\n".join(schema_docs))
+    if history_docs: context_parts.append("Relevant Past Queries & Summaries:\n" + "\n---\n".join(history_docs))
+    return "\n\n".join(context_parts).strip()
+
+def store_history(chroma_client, embedder, question, sql, summary):
+    hist_coll = get_or_create_collection(chroma_client, HISTORY_COLLECTION)
+    doc = f"Question:\n{question}\n\nGenerated SQL:\n{sql}\n\nSummary:\n{summary}\n"
+    emb = embedder.encode([doc]).tolist()
+    doc_id = f"hist-{int(time.time())}"
+    hist_coll.add(ids=[doc_id], documents=[doc], metadatas=[{"ts": time.time()}], embeddings=emb)
+
+# ----------------------------
+# LLM helpers
+# ----------------------------
+def clean_sql_output(response):
+    text = response.strip()
+    text = re.sub(r"```[a-zA-Z]*\n?", "", text)
+    text = re.sub(r"```", "", text)
+    return "\n".join([line for line in text.splitlines() if line.strip()])
+
+def generate_sql(question, context_text):
+    # Simple fallback for first N rows
+    if "print" in question.lower() and "row" in question.lower():
+        return "SELECT * FROM aws_billing LIMIT 5"
+
+    # Dynamic latest two months for spend questions
+    if "region" in question.lower() and "spend" in question.lower():
+        try:
+            latest, prev = get_latest_two_months()
+            return f"""
+            WITH monthly AS (
+                SELECT
+                    product_region_code,
+                    SUM(CASE WHEN EXTRACT(YEAR FROM identity_time_interval) = {int(prev[0])} AND EXTRACT(MONTH FROM identity_time_interval) = {int(prev[1])} THEN line_item_unblended_cost ELSE 0 END) AS prev_month_spend,
+                    SUM(CASE WHEN EXTRACT(YEAR FROM identity_time_interval) = {int(latest[0])} AND EXTRACT(MONTH FROM identity_time_interval) = {int(latest[1])} THEN line_item_unblended_cost ELSE 0 END) AS latest_month_spend
+                FROM aws_billing
+                WHERE product_region_code IS NOT NULL AND product_region_code <> ''
+                GROUP BY product_region_code
+                HAVING SUM(CASE WHEN EXTRACT(YEAR FROM identity_time_interval) = {int(latest[0])} AND EXTRACT(MONTH FROM identity_time_interval) = {int(latest[1])} THEN line_item_unblended_cost ELSE 0 END) > 0
+            )
+            SELECT *,
+                   CASE WHEN prev_month_spend = 0 THEN NULL
+                        ELSE (latest_month_spend - prev_month_spend) * 100.0 / prev_month_spend
+                   END AS percentage_change
+            FROM monthly
+            ORDER BY latest_month_spend DESC;
+            """
+        except Exception as e:
+            print(f"❌ Error detecting months: {e}")
+            return "SELECT * FROM aws_billing LIMIT 5"
+
+    # Default: use LLM + RAG
+    prompt = (
+        "You are an expert data analyst.\n"
+        "Use ONLY the provided context to write a correct SQL query that answers the question.\n"
+        "- Do not assume years or hardcode dates; derive date ranges from actual data.\n"
+        "- Output ONLY pure SQL (no markdown, no blocks, no 'SQL:' prefix).\n\n"
+        f"Context:\n{context_text}\n\n"
+        f"User Question:\n{question}\n\n"
+        "SQL:"
+    )
+    start = time.time()
+    response = ollama.chat(model=MODEL, messages=[{"role": "user", "content": prompt}])
+    duration = time.time() - start
+    print(f"🧠 Generating SQL...\n⏱️ Response time {duration:.2f} seconds")
+    return clean_sql_output(response["message"]["content"])
+
+# ----------------------------
+# Query Execution
+# ----------------------------
+def run_query(sql):
+    uri = f"postgresql+psycopg2://{DB_CONFIG['user']}:{DB_CONFIG['password']}@{DB_CONFIG['host']}:{DB_CONFIG['port']}/{DB_CONFIG['dbname']}"
+    engine = create_engine(uri)
+    df = pd.read_sql(sql, engine)
+    return df
+
+def summarize_results(df, question):
+    if df.empty:
+        return "No matching rows were found for this question based on the current data."
+
+    display_df = df.head(200)
+    data_summary = display_df.to_string(index=False)
+
+    print("", end="", flush=True)
+    spinner = ["|","/","-","\\"]
+    for i in range(8):
+        print(spinner[i%4], end="\b", flush=True)
+        time.sleep(0.1)
+
+    prompt = (
+        "You are a helpful analyst. Based ONLY on the table data below, summarize the findings in 200 to 250 words. "
+        "Include specific numbers, ranges, and trends. Do NOT mention SQL, databases, or internal column names.\n\n"
+        f"User Question:\n{question}\n\n"
+        f"Table Data (first {len(display_df)} rows shown):\n{data_summary}\n\n"
+        "Summary:"
+    )
+    response = ollama.chat(model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return response["message"]["content"].strip()
+
+# ----------------------------
+# Main Orchestration
+# ----------------------------
+def main():
+    print("❓ Enter your billing question:")
+    question = input("> ").strip()
+
+    t0 = time.time()
+    embedder = get_embedder()
+    chroma_client = get_chroma()
+    ensure_schema_in_rag(chroma_client, embedder)
+    context_text = retrieve_context(chroma_client, embedder, question)
+
+    try:
+        sql = generate_sql(question, context_text)
+        if not sql:
+            print("❌ Could not generate SQL.")
+            return
+    except Exception as e:
+        print(f"❌ Failed to generate SQL: {e}")
+        return
+
+    try:
+        df = run_query(sql)
+    except Exception as e:
+        print(f"❌ SQL Execution Error: {e}")
+        return
+
+    print("\n📊 Query Output (preview):\n")
+    print(tabulate(df.head(50), headers='keys', tablefmt='grid', showindex=False))
+    if len(df) > 50:
+        print(f"\n… ({len(df)-50} more rows hidden)")
+
+    print("\n📝 Generating summary... ", end="", flush=True)
+    summary = summarize_results(df, question)
+    print("\n" + summary)
+
+    total_time = time.time() - t0
+    print(f"\n⏱️ Total response time: {total_time:.2f} seconds")
+
+    try:
+        store_history(chroma_client, embedder, question, sql, summary)
+    except Exception:
+        pass
+
+if __name__ == "__main__":
+    main()
+
+
+
+
+=====================================. 11-SEPT-2025 Ollama code ========================================
+
+
+
+
+import os, time, re
+from datetime import datetime
+import psycopg2, pandas as pd
+from tabulate import tabulate
+import ollama
+from sqlalchemy import create_engine
+
+# --- RAG / Vector DB ---
+import chromadb
+from chromadb.config import Settings
+from sentence_transformers import SentenceTransformer
+
+# ----------------------------
+# Config
+# ----------------------------
+DB_CONFIG = {
+    "dbname": "llmdb",
+    "user": "llmuser",
+    "password": "llmpassword",
+    "host": "localhost",
+    "port": 5432,
+}
+
+MODEL = "gemma3:12b"
+PERSIST_DIR = "./rag_store"
+SCHEMA_COLLECTION = "schema_collection"
+HISTORY_COLLECTION = "history_collection"
+SCHEMA_REFRESH_SECS = 3600
+
+# ----------------------------
+# Embeddings / Vector DB Setup
+# ----------------------------
+def get_embedder():
+    return SentenceTransformer("all-MiniLM-L6-v2")
+
+def get_chroma():
+    return chromadb.Client(Settings(persist_directory=PERSIST_DIR, is_persistent=True))
+
+def get_or_create_collection(client, name):
+    try:
+        return client.get_collection(name)
+    except Exception:
+        return client.create_collection(name)
+
+def load_last_schema_refresh_ts():
+    ts_path = os.path.join(PERSIST_DIR, "schema_last_refresh.txt")
+    if not os.path.exists(ts_path):
+        return 0
+    try:
+        with open(ts_path, "r") as f:
+            return float(f.read().strip())
+    except Exception:
+        return 0
+
+def save_schema_refresh_ts():
+    os.makedirs(PERSIST_DIR, exist_ok=True)
+    with open(os.path.join(PERSIST_DIR, "schema_last_refresh.txt"), "w") as f:
+        f.write(str(time.time()))
+
+# ----------------------------
+# Database / Schema
+# ----------------------------
+def fetch_schema():
+    conn = psycopg2.connect(**DB_CONFIG)
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT table_name, column_name, data_type
+        FROM information_schema.columns
+        WHERE table_schema = 'public'
+        ORDER BY table_name, ordinal_position
+    """)
+    rows = cur.fetchall()
+    cur.close()
+    conn.close()
+    return rows
+
+def get_latest_two_months():
+    conn = psycopg2.connect(**DB_CONFIG)
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT DISTINCT EXTRACT(YEAR FROM identity_time_interval)::int AS year,
+                        EXTRACT(MONTH FROM identity_time_interval)::int AS month
+        FROM aws_billing
+        ORDER BY year DESC, month DESC
+    """)
+    months = cur.fetchall()
+    cur.close()
+    conn.close()
+    if len(months) < 2:
+        raise ValueError("Not enough data to compare two months.")
+    return months[0], months[1]
+
+# ----------------------------
+# RAG: Ingest & Retrieve
+# ----------------------------
+def make_schema_docs(schema_rows):
+    docs, ids, metadatas = [], [], []
+    for t, c, d in schema_rows:
+        docs.append(f"Table: {t}\nColumn: {c}\nType: {d}\n")
+        ids.append(f"{t}.{c}")
+        metadatas.append({"table": t, "column": c, "dtype": d})
+    return ids, docs, metadatas
+
+def upsert_schema_embeddings(chroma_client, embedder, schema_rows):
+    coll = get_or_create_collection(chroma_client, SCHEMA_COLLECTION)
+    ids, docs, metas = make_schema_docs(schema_rows)
+    BATCH = 500
+    for i in range(0, len(ids), BATCH):
+        bid, bdocs, bmetas = ids[i:i+BATCH], docs[i:i+BATCH], metas[i:i+BATCH]
+        embeddings = embedder.encode(bdocs).tolist()
+        try:
+            coll.delete(ids=bid)
+        except Exception:
+            pass
+        coll.add(ids=bid, documents=bdocs, metadatas=bmetas, embeddings=embeddings)
+
+def ensure_schema_in_rag(chroma_client, embedder):
+    last = load_last_schema_refresh_ts()
+    if (time.time() - last) < SCHEMA_REFRESH_SECS:
+        return
+    upsert_schema_embeddings(chroma_client, embedder, fetch_schema())
+    save_schema_refresh_ts()
+
+def retrieve_context(chroma_client, embedder, question, k_schema=24, k_history=6):
+    schema_coll = get_or_create_collection(chroma_client, SCHEMA_COLLECTION)
+    hist_coll = get_or_create_collection(chroma_client, HISTORY_COLLECTION)
+    q_emb = embedder.encode([question]).tolist()[0]
+    schema_docs, history_docs = [], []
+    try:
+        schema_docs = (schema_coll.query(query_embeddings=[q_emb], n_results=k_schema).get("documents") or [[]])[0]
+    except Exception:
+        pass
+    try:
+        history_docs = (hist_coll.query(query_embeddings=[q_emb], n_results=k_history).get("documents") or [[]])[0]
+    except Exception:
+        pass
+    parts = []
+    if schema_docs:
+        parts.append("Relevant Schema Columns:\n" + "\n".join(schema_docs))
+    if history_docs:
+        parts.append("Relevant Past Queries & Summaries:\n" + "\n---\n".join(history_docs))
+    return "\n\n".join(parts).strip()
+
+def store_history(chroma_client, embedder, question, sql, summary):
+    hist_coll = get_or_create_collection(chroma_client, HISTORY_COLLECTION)
+    doc = f"Question:\n{question}\n\nGenerated SQL:\n{sql}\n\nSummary:\n{summary}\n"
+    hist_coll.add(
+        ids=[f"hist-{int(time.time())}"],
+        documents=[doc],
+        metadatas=[{"ts": time.time()}],
+        embeddings=embedder.encode([doc]).tolist(),
+    )
+
+# ----------------------------
+# LLM helpers
+# ----------------------------
+def clean_sql_output(response):
+    text = re.sub(r"```[a-zA-Z]*\n?", "", response.strip())
+    text = re.sub(r"```", "", text)
+    return "\n".join([line for line in text.splitlines() if line.strip()])
+
+def generate_sql(question, context_text):
+    if "print" in question.lower() and "row" in question.lower():
+        return "SELECT * FROM aws_billing LIMIT 5"
+    if "region" in question.lower() and "spend" in question.lower():
+        try:
+            latest, prev = get_latest_two_months()
+            return f"""
+            WITH monthly AS (
+                SELECT product_region_code,
+                    SUM(CASE WHEN EXTRACT(YEAR FROM identity_time_interval) = {int(prev[0])}
+                             AND EXTRACT(MONTH FROM identity_time_interval) = {int(prev[1])}
+                             THEN line_item_unblended_cost ELSE 0 END) AS prev_month_spend,
+                    SUM(CASE WHEN EXTRACT(YEAR FROM identity_time_interval) = {int(latest[0])}
+                             AND EXTRACT(MONTH FROM identity_time_interval) = {int(latest[1])}
+                             THEN line_item_unblended_cost ELSE 0 END) AS latest_month_spend
+                FROM aws_billing
+                WHERE product_region_code IS NOT NULL AND product_region_code <> ''
+                GROUP BY product_region_code
+                HAVING SUM(CASE WHEN EXTRACT(YEAR FROM identity_time_interval) = {int(latest[0])}
+                                AND EXTRACT(MONTH FROM identity_time_interval) = {int(latest[1])}
+                                THEN line_item_unblended_cost ELSE 0 END) > 0
+            )
+            SELECT *, CASE WHEN prev_month_spend = 0 THEN NULL
+                           ELSE (latest_month_spend - prev_month_spend) * 100.0 / prev_month_spend END AS percentage_change
+            FROM monthly
+            ORDER BY latest_month_spend DESC;
+            """
+        except Exception as e:
+            print(f"❌ Error detecting months: {e}")
+            return "SELECT * FROM aws_billing LIMIT 5"
+    prompt = (
+        "You are an expert data analyst.\nUse ONLY the provided context to write a correct SQL query.\n"
+        "- Do not assume years or hardcode dates; derive from actual data.\n"
+        "- Output ONLY pure SQL.\n\n"
+        f"Context:\n{context_text}\n\nUser Question:\n{question}\n\nSQL:"
+    )
+    start = time.time()
+    response = ollama.chat(model=MODEL, messages=[{"role": "user", "content": prompt}])
+    print(f"🧠 Generating SQL...\n⏱️ Response time {time.time()-start:.2f} seconds")
+    return clean_sql_output(response["message"]["content"])
+
+# ----------------------------
+# Query Execution
+# ----------------------------
+def run_query(sql):
+    uri = f"postgresql+psycopg2://{DB_CONFIG['user']}:{DB_CONFIG['password']}@{DB_CONFIG['host']}:{DB_CONFIG['port']}/{DB_CONFIG['dbname']}"
+    return pd.read_sql(sql, create_engine(uri))
+
+def summarize_results(df, question):
+    if df.empty:
+        return "No matching rows found."
+    display_df = df.head(200)
+    data_summary = display_df.to_string(index=False)
+    for i in range(8):
+        print("|/-\\"[i % 4], end="\b", flush=True)
+        time.sleep(0.1)
+    prompt = (
+        f"You are a helpful analyst. Based ONLY on the table data below, write a detailed summary in 200-250 words.\n\n"
+        f"User Question:\n{question}\n\nTable Data (first {len(display_df)} rows shown):\n{data_summary}\n\nSummary:"
+    )
+    return ollama.chat(model=MODEL, messages=[{"role": "user", "content": prompt}])["message"]["content"].strip()
+
+# ----------------------------
+# Main Orchestration
+# ----------------------------
+def main():
+    print("❓ Enter your billing question:")
+    question = input("> ").strip()
+    t0 = time.time()
+
+    embedder, chroma_client = get_embedder(), get_chroma()
+    ensure_schema_in_rag(chroma_client, embedder)
+    context_text = retrieve_context(chroma_client, embedder, question)
+
+    try:
+        sql = generate_sql(question, context_text)
+    except Exception as e:
+        print(f"❌ Failed to generate SQL: {e}")
+        return
+
+    try:
+        df = run_query(sql)
+    except Exception as e:
+        print(f"❌ SQL Execution Error: {e}")
+        return
+
+    # Show only once
+    print("\n📊 Query Output (preview):")
+    print(tabulate(df.head(50), headers="keys", tablefmt="grid", showindex=False))
+    if len(df) > 50:
+        print(f"\n… ({len(df)-50} more rows hidden)")
+
+    print("\n📝 Generating summary... ", end="", flush=True)
+    summary = summarize_results(df, question)
+    print("\n" + summary)
+
+    print(f"\n⏱️ Total response time: {time.time()-t0:.2f} seconds")
+
+    try:
+        store_history(chroma_client, embedder, question, sql, summary)
+    except Exception:
+        pass
+
+if __name__ == "__main__":
+    main()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+================================================	COMMANDS	=========================================
+
+
+ssh admin@172.31.2.42
+password: *****
+
+brew install ollama
+
+Check the process
+ps aux | grep ollama
+
+command to find port
+lsof -i :11434
+
+kill the process
+kill -9 <pid>
+
+Run ollama in background
+nohup ollama serve > ollama.log 2>&1 &		or 	OLLAMA_HOST=0.0.0.0:11434 ollama serve > /tmp/ollama.log 2>&1 &
+
+Verify Ollama is Up
+curl http://localhost:11434
+
+Check logs 
+tail -n 50 /tmp/ollama.log
+
+Run the model
+ollama run gemma3:12b or ollama pull gemma3:12b
+
+show model information
+ollama show gemma3:12b
+
+List models on your system
+ollama list
+
+List which models are currently loaded
+ollama ps
+
+
+
+
+
+Postgres Steps
+
+brew install postgresql
+brew services start postgresql or brew services start postgresql@14
+pg_isready
+initdb --locale=en_US.UTF-8 -D /opt/homebrew/var/postgresql
+/opt/homebrew/opt/postgresql@14/bin/pg_ctl -D /opt/homebrew/var/postgresql -l /tmp/pg.log start
+psql -U admin -d postgres
+
+create db
+create table
+insert table
+
+CCROSS CHECK TABLE NAME AND DATATYPE
+SELECT table_name, column_name, data_type
+FROM information_schema.columns
+WHERE table_name = 'aws_billing';
+
+python3 -m venv ollama_env
+source ollama_env/bin/activate
+pip3 install ollama psycopg2-binary
+pip3 install pandas tabulate
+
+
